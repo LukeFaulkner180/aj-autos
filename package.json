@@ -1,0 +1,12 @@
+{
+  "name": "aj-autos-website",
+  "version": "3.0.0",
+  "private": true,
+  "description": "AJ Autos blue multi-page client demonstration — HTML, CSS and JavaScript",
+  "scripts": {
+    "dev": "node serve.mjs",
+    "start": "node serve.mjs",
+    "check": "node --check script.js && node --check cars.js && node --check inventory-store.js && node --check inventory-ui.js && node --check admin.js && node --check serve.mjs && npm test",
+    "test": "node inventory.test.cjs && node stock.test.cjs && node controller.test.cjs"
+  }
+}
