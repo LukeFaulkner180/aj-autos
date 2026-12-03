@@ -8,9 +8,12 @@
 4. Servicing: explore the eight repair/maintenance categories and the £55 hourly labour offer.
 5. Contact: location, directions, phone/email and a prepared enquiry message.
 6. Owner dashboard: add a draft, complete its details, choose an example image and change it to Available. Check it in the showroom at the same local address.
-7. Edit the price, mark it Reserved or Sold, and demonstrate inventory backups.
+7. Edit the price and mark it Reserved or Sold.
+8. Open Messages, select Online and open the customer preview. Send a demonstration question from the website, then reply in the owner inbox. Try Away and Offline too.
 
 These cars, images and prices are examples. Owner edits save in the current browser. Enquiry forms prepare email/text drafts; they do not automatically send a message or confirm a booking.
+
+Chat is a local presentation: customer and owner tabs in the same browser can exchange messages. A shared service and authenticated owner access are needed for real customer conversations across devices.
 
 ## Details to confirm if the client proceeds
 
@@ -28,6 +31,7 @@ These cars, images and prices are examples. Owner edits save in the current brow
 | Vehicle stock | Six illustrative listings; actual details, prices and photos required |
 | Website domain | Not selected for this preview |
 | Enquiry delivery | Email/text drafts; direct delivery can be connected |
+| Customer chat | Local two-way demo with online/away/offline controls; shared service needed for launch |
 | Owner publishing | Local demonstration; authenticated shared stock system is the next production step |
 | Privacy and public business details | Confirm for the final website |
 

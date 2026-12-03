@@ -99,7 +99,7 @@
     showPhotos();
   }
   function showPanel(name, id = null) {
-    if (!['dashboard', 'inventory', 'editor', 'backup'].includes(name)) return false;
+    if (!['dashboard', 'inventory', 'editor', 'chat'].includes(name)) return false;
     if (panel === 'editor' && dirty && !window.confirm('Leave this listing without saving your changes?')) return false;
     if (name === 'editor') openEditor(id);
     panel = name;
@@ -109,6 +109,7 @@
     document.querySelector('.admin-main').scrollIntoView({ behavior: 'auto', block: 'start' });
     const heading = document.querySelector(`[data-admin-panel="${name}"] h1`);
     if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+    window.AJOwnerChat?.refresh();
     return true;
   }
   function updatedLabel(value) {
@@ -276,23 +277,6 @@
   document.querySelector('[data-clear-selection]').addEventListener('click', () => { selectedIds.clear(); renderInventory(); });
   document.querySelector('[data-view-drafts]').addEventListener('click', () => { if (!showPanel('inventory')) return; selectedIds.clear(); document.querySelector('#admin-status').value = 'draft'; renderInventory(); });
   document.addEventListener('keydown', event => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's' && panel === 'editor') { event.preventDefault(); form.requestSubmit(); } });
-  document.querySelector('[data-export-stock]').addEventListener('click', () => {
-    const url = URL.createObjectURL(new Blob([store.exportJSON()], { type: 'application/json' }));
-    const link = document.createElement('a'); link.href = url; link.download = `aj-autos-inventory-${new Date().toISOString().slice(0, 10)}.json`;
-    link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-  });
-  document.querySelector('#owner-import').addEventListener('change', async event => {
-    const file = event.target.files[0];
-    const output = document.querySelector('[data-import-status]');
-    if (!file) return;
-    const revision = store.snapshot().revision;
-    try {
-      if (file.size > 4000000) throw new Error('Choose a backup under 4 MB.');
-      store.importJSON(await file.text(), revision);
-      output.textContent = 'Backup imported. Your inventory has been updated in this browser.';
-    } catch (error) { output.textContent = error.message; }
-    finally { event.target.value = ''; }
-  });
   window.addEventListener('beforeunload', event => { if (dirty) { event.preventDefault(); event.returnValue = ''; } });
   store.subscribe(renderInventory);
   renderInventory();

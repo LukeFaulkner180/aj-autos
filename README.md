@@ -37,7 +37,7 @@ Search supports words in any order, make, maximum price, body style, minimum yea
 
 Choose **Owner dashboard** in the preview bar or footer, or open `admin.html`.
 
-The owner area has its own dealer identity: a numbered horizontal masthead, a photographic forecourt spotlight, a live stock-status strip and a vehicle card for each listing. Status shortcuts open the matching stock list. The listing form is arranged as a numbered vehicle job sheet with details, description and photography, alongside publication controls and a live customer preview. The Backups page keeps exporting and restoring inventory in two clear actions.
+The owner area has its own dealer identity: a numbered horizontal masthead, a photographic forecourt spotlight, a live stock-status strip and a vehicle card for each listing. Status shortcuts open the matching stock list. The listing form is arranged as a numbered vehicle job sheet with details, description and photography, alongside publication controls and a live customer preview. Messages opens the customer chat inbox and availability controls.
 
 - Overview with active stock, stock value, draft and sold counts.
 - Searchable inventory, sorting, stock references and last-updated dates.
@@ -47,11 +47,22 @@ The owner area has its own dealer identity: a numbered horizontal masthead, a ph
 - Live card preview, feature suggestions and an unsaved-changes indicator.
 - Duplicate as a new draft, feature cars on the home page and apply bulk status changes.
 - Available and Reserved appear in the showroom; Draft, Sold and Archived stay in the dashboard.
-- Archive reversibly and restore as a draft. Export and merge JSON inventory backups.
+- Archive reversibly and restore as a draft.
+- Read customer questions, reply and choose Online, Away or Offline in the chat preview.
 
-**This is a functional browser-local owner demonstration.** It has no authentication or shared database. Vehicle edits and photos stay in this browser at this local address; they do not publish through GitHub or sync to other devices. Back up demonstration work with the export button. Storage errors and concurrent edits are reported; failed saves preserve the previous inventory.
+**This is a functional browser-local owner demonstration.** It has no authentication or shared database. Vehicle edits and photos stay in this browser at this local address; they do not publish through GitHub or sync to other devices. Storage errors and concurrent edits are reported; failed saves preserve the previous inventory. The Backups option has been removed from the interface.
 
 A production owner system requires authenticated accounts, owner permissions, shared vehicle records and photo storage. The current owner page is not an access-control boundary. Public inventory remains limited to available and reserved listings.
+
+## Customer chat preview
+
+The public pages have an **Ask AJ Autos** widget. Customers can ask about a vehicle, a viewing or servicing. The widget shows the owner's selected Online, Away or Offline status and accepts questions while offline. Vehicle pages attach the relevant car context to new conversations.
+
+In **Owner dashboard → Messages**, choose availability, search conversations, read unread questions, reply as AJ Autos, close a conversation or reopen it. No conversations are fabricated. Open the customer preview from the inbox to try it. Customer and owner tabs must use the same browser, hostname and port.
+
+Messages, optional display names, visitor references, read positions and availability save in browser storage. They update between tabs at this address. They are not sent to the garage and do not sync to another person's browser or device. The preview labels that limitation on both sides. Clearing site data removes this local history.
+
+Real customer chat requires a shared real-time service, authenticated owner access, visitor-scoped conversations, message permissions, availability handling and spam controls. The browser-local store is a demonstration adapter for that later integration. No paid service has been provisioned.
 
 ## Enquiries, maps and reviews
 
@@ -78,13 +89,13 @@ Production generation adds canonical URLs, absolute social image URLs, AutoDeale
 
 ## Editing and checks
 
-`styles.css` holds the base styles; `site-polish.css` supplies the responsive public design. `cars.js` seeds the six illustrative vehicles. Existing saved browser inventory is preserved when that seed file changes. `inventory-store.js` validates and persists stock; `inventory-ui.js` safely renders cards and details. `script.js` controls search, shortlisting, galleries and enquiries. `admin.js` and `admin.css` implement the owner workspace. `scripts/build-seo.mjs` generates metadata and crawler files from `seo.config.json`.
+`styles.css` holds the base styles; `site-polish.css` supplies the responsive public design. `cars.js` seeds the six illustrative vehicles. Existing saved browser inventory is preserved when that seed file changes. `inventory-store.js` validates and persists stock; `inventory-ui.js` safely renders cards and details. `script.js` controls search, shortlisting, galleries and enquiries. `admin.js` and `admin.css` implement the owner workspace. `chat-store.js` holds the local conversation model, `chat-ui.js` safely renders messages, `chat-widget.js` controls the customer widget and `admin-chat.js` controls the owner inbox. `chat.css` styles both. `scripts/build-seo.mjs` generates metadata and crawler files from `seo.config.json`.
 
 ```sh
 npm run seo
 npm run check
 ```
 
-Checks cover JavaScript syntax, combined filters, sorting, owner CRUD, partial drafts, duplication, stock-reference uniqueness, atomic bulk edits, status visibility, persistence, backup restore, safe rendering, failed saves, concurrent edits, public controller startup and SEO generation. DOM-fixture checks do not replace a visual browser review.
+Checks cover JavaScript syntax, combined filters, sorting, owner CRUD, partial drafts, duplication, stock-reference uniqueness, atomic bulk edits, status visibility, persistence, safe rendering, failed saves, concurrent edits, public controller startup and SEO generation. Chat checks cover availability, two-way messages, unread/read state, persistence, close/reopen, new questions, safe rendering and failed saves. DOM-fixture checks do not replace a visual browser review.
 
 The six cars, prices, specifications and generated vehicle/garage images are illustrative. Confirm actual stock, official branding, hours, address, contact destinations, labour-rate VAT treatment and offer terms with the client before a public launch.

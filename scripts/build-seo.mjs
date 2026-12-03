@@ -12,7 +12,7 @@ export const pages = {
   'reviews.html': ['AJ Autos Reviews | Customer Feedback on Google', 'Read customer feedback for AJ Autos on Google, or share your experience after buying a car or visiting the workshop in Ringshall.', 'Customer reviews'],
   'contact.html': ['Contact & Find AJ Autos | Ringshall, IP14 2JB', 'Contact AJ Autos on 07496 297013 or make an enquiry. Find us at Chequers Garage, Lower Farm Road, Ringshall, near Needham Market, IP14 2JB.', 'Contact AJ Autos'],
   'privacy.html': ['Privacy Information | AJ Autos', 'How the AJ Autos demonstration website handles enquiries, saved cars, owner inventory and external services.', 'Privacy information'],
-  'admin.html': ['AJ Autos Stockroom | Owner Dashboard', 'Manage the AJ Autos forecourt: vehicle listings, asking prices, descriptions, photos, listing status and inventory backups.', 'Owner stockroom'],
+  'admin.html': ['AJ Autos Stockroom | Owner Dashboard', 'Manage the AJ Autos forecourt: vehicle listings, asking prices, descriptions, photos, listing status and customer chat preview.', 'Owner stockroom'],
   'vehicle.html': ['Vehicle Details | AJ Autos', 'View vehicle information, specifications and photos, and contact AJ Autos to arrange a viewing.', 'Vehicle details']
 };
 

@@ -46,7 +46,7 @@ const selectors = [
   '.admin-main', '[data-storage-warning]', '#admin-search', '#admin-status', '#admin-sort',
   '[data-owner-inventory]', '[data-inventory-count]', '[data-recent-inventory]', '[data-needs-attention]',
   '#owner-photos', '[data-photo-drop]', '#owner-bulk-status', '[data-clear-selection]',
-  '[data-view-drafts]', '[data-export-stock]', '#owner-import', '[data-import-status]', '[data-forecourt-spotlight]'
+  '[data-view-drafts]', '[data-forecourt-spotlight]'
 ];
 const nodes = new Map(selectors.map(selector => [selector, new Element()]));
 nodes.set('#owner-form', form); nodes.get('#admin-sort').value = 'recent';
@@ -55,8 +55,8 @@ const stats = ['total', 'available', 'availableOnly', 'reserved', 'value', 'draf
 const statuses = ['', 'available', 'reserved', 'draft', 'sold', 'archived'];
 const statusCounts = statuses.map(value => withData('statusCount', value));
 const statusTabs = statuses.map(value => withData('stockStatus', value));
-const panels = ['dashboard', 'inventory', 'editor', 'backup'].map(value => withData('adminPanel', value));
-const nav = ['dashboard', 'inventory', 'editor', 'backup'].map(value => withData('adminView', value));
+const panels = ['dashboard', 'inventory', 'editor', 'chat'].map(value => withData('adminPanel', value));
+const nav = ['dashboard', 'inventory', 'editor', 'chat'].map(value => withData('adminView', value));
 const groups = new Map([
   ['[data-dirty-label]', [new Element()]], ['[data-completeness]', [new Element()]],
   ['[data-admin-panel]', panels], ['.admin-sidebar [data-admin-view]', nav], ['[data-admin-view]', nav],
@@ -87,6 +87,8 @@ class FormDataFixture {
 const context = vm.createContext({ window, document, location: new URL('http://127.0.0.1:5500/admin.html'), FormData: FormDataFixture, URL, Blob, setTimeout, console });
 for (const filename of ['cars.js', 'inventory-store.js', 'inventory-ui.js', 'admin.js']) vm.runInContext(fs.readFileSync(require.resolve(`./${filename}`), 'utf8'), context, { filename });
 const store = window.AJStock;
+assert.ok(!html.includes('data-admin-view="backup"'));
+assert.ok(!html.includes('data-export-stock'));
 const output = () => nodes.get('[data-owner-form-status]').textContent;
 assert.equal(stats.find(element => element.dataset.stat === 'available').textContent, 6);
 assert.ok(nodes.get('[data-owner-inventory]').innerHTML.includes('Volkswagen'));
