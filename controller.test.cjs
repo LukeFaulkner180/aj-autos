@@ -76,7 +76,7 @@ stock.filters.controls.search.value = 'no-such-car'; stock.filters.fire('input')
 assert.equal(stock.count.textContent, '0 cars to explore'); assert.equal(stock.empty.hidden, false);
 stock.reset.fire('click');
 assert.equal(stock.count.textContent, '6 cars to explore'); assert.equal(stock.empty.hidden, true);
-const added = { ...stock.window.AJStock.list()[0], id: 'controller-car', make: 'Honda', model: 'Jazz', price: 6995, status: 'available', featured: true };
+const added = { ...stock.window.AJStock.list()[0], id: 'controller-car', stockRef: '', make: 'Honda', model: 'Jazz', price: 6995, status: 'available', featured: true };
 stock.window.AJStock.upsert(added, 0);
 assert.equal(stock.count.textContent, '7 cars to explore');
 assert.ok(stock.grid.innerHTML.includes('controller-car'));

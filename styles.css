@@ -703,7 +703,7 @@ button,a,input,select,textarea  {
 .workshop-photo  {
   position: relative;
   min-height: 560px;
-  background: url('assets/workshop.png') center/cover;
+  background: url('assets/workshop.jpg') center/cover;
   filter: grayscale(1);
 }
 
@@ -851,7 +851,7 @@ button,a,input,select,textarea  {
   width: 100%;
   aspect-ratio: 1;
   transform: translateY(-50%);
-  background-image: url('assets/demo-cars.png');
+  background-image: url('assets/demo-cars.jpg');
   background-size: 300% 200%;
   background-repeat: no-repeat;
   transition: filter .3s;

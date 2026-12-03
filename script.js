@@ -6,14 +6,16 @@
   const STORAGE_KEY = 'aj-autos-demo-shortlist-v2';
 
   function filterCars(cars, filters = {}, saved = []) {
-    const search = String(filters.search || '').toLowerCase().trim();
+    const terms = String(filters.search || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
     const budget = Number(filters.budget) > 0 ? Number(filters.budget) : Infinity;
     return cars.filter(car => {
-      const description = `${car.make} ${car.model} ${car.trim} ${car.body} ${car.fuel} ${car.year}`.toLowerCase();
-      return (!search || description.includes(search)) &&
+      const description = `${car.make} ${car.model} ${car.trim} ${car.body} ${car.fuel} ${car.year} ${car.description || ''} ${(car.features || []).join(' ')}`.toLowerCase();
+      return terms.every(term => description.includes(term)) &&
         (!filters.make || car.make === filters.make) && car.price <= budget &&
         (!filters.fuel || car.fuel === filters.fuel) &&
         (!filters.transmission || car.transmission === filters.transmission) &&
+        (!filters.body || car.body === filters.body) &&
+        (!filters.yearFrom || car.year >= Number(filters.yearFrom)) &&
         (!filters.saved || saved.includes(car.id));
     });
   }
@@ -21,6 +23,7 @@
   function sortCars(cars, order = 'featured') {
     const sorted = [...cars];
     const comparators = {
+      featured: (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)),
       'price-asc': (a, b) => a.price - b.price,
       'price-desc': (a, b) => b.price - a.price,
       mileage: (a, b) => a.mileage - b.mileage,
@@ -46,7 +49,7 @@
 
   function buildSearchURL(values = {}) {
     const query = new URLSearchParams();
-    for (const key of ['search', 'make', 'budget', 'fuel', 'transmission']) {
+    for (const key of ['search', 'make', 'budget', 'fuel', 'transmission', 'body', 'yearFrom']) {
       const value = String(values[key] || '').trim();
       if (value) query.set(key, value);
     }
@@ -123,6 +126,9 @@
   const field = (form, name) => form?.elements.namedItem(name);
   const parameters = new URLSearchParams(location.search);
   const detailId = document.body.dataset.vehicleId || (location.pathname.endsWith('/vehicle.html') ? parameters.get('id') : null);
+  let galleryDialog = null;
+  let galleryPhoto = 0;
+  let galleryTrigger = null;
 
   function populateMakes(select) {
     if (!select) return;
@@ -138,6 +144,13 @@
     stockGrid.innerHTML = results.map(render.card).join('');
     document.querySelector('.empty-state').hidden = results.length > 0;
     document.querySelector('#stock-count').textContent = `${results.length} ${values.saved ? 'saved ' : ''}${results.length === 1 ? 'car' : 'cars'} to explore`;
+    const chips = document.querySelector('[data-filter-chips]');
+    const active = Object.entries(values).filter(([, value]) => value);
+    if (chips && render) {
+      const labels = { search: 'Search', make: 'Make', budget: 'Up to £', fuel: 'Fuel', transmission: 'Gearbox', body: 'Body', yearFrom: 'From year', saved: 'Saved cars' };
+      chips.innerHTML = active.map(([key, value]) => `<button class="filter-chip" type="button" data-remove-filter="${key}">${render.escape(key === 'saved' ? labels[key] : `${labels[key]}${key === 'budget' ? '' : ': '}${value}`)}<span aria-hidden="true">×</span><span class="sr-only">Remove filter</span></button>`).join('');
+    }
+    document.querySelectorAll('[data-active-filter-count]').forEach(element => { element.textContent = active.length ? String(active.length) : ''; });
     if (updateURL) {
       try {
         const url = new URL(location.href); url.search = '';
@@ -161,8 +174,10 @@
     document.title = `${car.make} ${car.model} | AJ Autos`;
   }
   function refreshInventory() {
+    if (galleryDialog?.open) galleryDialog.close();
     cars = root.AJStock ? root.AJStock.list(true) : (root.AJ_CARS || []);
     validIds.clear(); cars.forEach(car => validIds.add(car.id));
+    savedIds = savedIds.filter(id => validIds.has(id));
     populateMakes(document.querySelector('#home-make'));
     populateMakes(field(filtersForm, 'make'));
     document.querySelectorAll('[data-car-grid]').forEach(grid => {
@@ -177,20 +192,33 @@
     location.href = new URL(buildSearchURL(Object.fromEntries(new FormData(event.currentTarget))), location.href).href;
   });
   if (filtersForm) {
+    document.body.classList.add('filters-ready');
     populateMakes(field(filtersForm, 'make'));
-    for (const name of ['search', 'make', 'budget', 'fuel', 'transmission']) {
+    for (const name of ['search', 'make', 'budget', 'fuel', 'transmission', 'body', 'yearFrom']) {
       const control = field(filtersForm, name);
+      if (!control) continue;
       if (parameters.has(name) && (control.tagName !== 'SELECT' || [...control.options].some(option => option.value === parameters.get(name)))) control.value = parameters.get(name);
     }
     field(filtersForm, 'saved').checked = parameters.get('saved') === '1';
     if ([...sortSelect.options].some(option => option.value === parameters.get('sort'))) sortSelect.value = parameters.get('sort');
-    filtersForm.addEventListener('submit', event => { event.preventDefault(); applyFilters(); });
+    filtersForm.addEventListener('submit', event => { event.preventDefault(); applyFilters(); document.querySelector('[data-stock-filter-panel]')?.classList.remove('mobile-open'); document.querySelector('[data-toggle-filters]')?.setAttribute('aria-expanded', 'false'); });
     filtersForm.addEventListener('input', () => applyFilters());
     filtersForm.addEventListener('change', () => applyFilters());
     sortSelect.addEventListener('change', () => applyFilters());
     document.querySelectorAll('[data-reset-filters]').forEach(button => button.addEventListener('click', () => { filtersForm.reset(); sortSelect.value = 'featured'; applyFilters(); }));
   }
   document.addEventListener('click', event => {
+    const removeFilter = event.target.closest('[data-remove-filter]');
+    if (removeFilter && filtersForm) {
+      const control = field(filtersForm, removeFilter.dataset.removeFilter);
+      if (control) { if (control.type === 'checkbox') control.checked = false; else control.value = ''; applyFilters(); }
+    }
+    const toggleFilters = event.target.closest('[data-toggle-filters]');
+    if (toggleFilters) {
+      const open = toggleFilters.getAttribute('aria-expanded') !== 'true';
+      toggleFilters.setAttribute('aria-expanded', String(open));
+      document.querySelector('[data-stock-filter-panel]')?.classList.toggle('mobile-open', open);
+    }
     const button = event.target.closest('[data-gallery-index]');
     if (!button || !detailId) return;
     const car = root.AJStock?.get(detailId);
@@ -198,6 +226,39 @@
     document.querySelector('[data-gallery-main]').innerHTML = render.photo(car, Number(button.dataset.galleryIndex));
     document.querySelectorAll('[data-gallery-index]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   });
+  function drawLightbox() {
+    const car = root.AJStock?.get(detailId);
+    if (!car || !galleryDialog) return;
+    const count = Math.max(1, car.photos.length);
+    galleryPhoto = Math.max(0, Math.min(galleryPhoto, count - 1));
+    galleryDialog.querySelector('.lightbox-photo').innerHTML = render.photo(car, galleryPhoto);
+    galleryDialog.querySelector('[data-lightbox-count]').textContent = `${galleryPhoto + 1} / ${count}`;
+    galleryDialog.querySelector('[data-lightbox-previous]').disabled = galleryPhoto === 0;
+    galleryDialog.querySelector('[data-lightbox-next]').disabled = galleryPhoto === count - 1;
+  }
+  function openLightbox(trigger) {
+    const car = root.AJStock?.get(detailId);
+    if (!car) return;
+    if (!galleryDialog) {
+      galleryDialog = document.createElement('dialog');
+      galleryDialog.className = 'photo-lightbox';
+      galleryDialog.setAttribute('aria-labelledby', 'lightbox-title');
+      galleryDialog.innerHTML = '<button class="dialog-close" type="button" aria-label="Close photos">×</button><h2 id="lightbox-title"></h2><div class="lightbox-photo"></div><div class="lightbox-controls"><button type="button" data-lightbox-previous>Previous</button><span data-lightbox-count></span><button type="button" data-lightbox-next>Next</button></div>';
+      document.body.appendChild(galleryDialog);
+      galleryDialog.querySelector('.dialog-close').addEventListener('click', () => galleryDialog.close());
+      galleryDialog.querySelector('[data-lightbox-previous]').addEventListener('click', () => { galleryPhoto -= 1; drawLightbox(); });
+      galleryDialog.querySelector('[data-lightbox-next]').addEventListener('click', () => { galleryPhoto += 1; drawLightbox(); });
+      galleryDialog.addEventListener('keydown', event => { if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); galleryPhoto += event.key === 'ArrowRight' ? 1 : -1; drawLightbox(); } });
+      galleryDialog.addEventListener('close', () => { document.body.classList.remove('dialog-open'); if (galleryTrigger?.isConnected) galleryTrigger.focus(); });
+      galleryDialog.addEventListener('click', event => { const bounds = galleryDialog.getBoundingClientRect(); if (event.target === galleryDialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) galleryDialog.close(); });
+    }
+    if (typeof galleryDialog.showModal !== 'function') { toast('Choose a thumbnail to view the vehicle photos.'); return; }
+    galleryTrigger = trigger;
+    galleryPhoto = Number(document.querySelector('[data-gallery-index][aria-pressed="true"]')?.dataset.galleryIndex || 0);
+    galleryDialog.querySelector('#lightbox-title').textContent = `${car.make} ${car.model}${car.demo ? ' — illustrative image' : ''}`;
+    drawLightbox(); galleryDialog.showModal(); document.body.classList.add('dialog-open');
+  }
+  document.addEventListener('click', event => { const button = event.target.closest('[data-open-gallery]'); if (button) openLightbox(button); });
   root.AJStock?.subscribe(refreshInventory);
   refreshInventory();
   document.addEventListener('click', event => {

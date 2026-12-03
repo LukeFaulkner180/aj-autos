@@ -1,0 +1,16 @@
+{
+  "mode": "preview",
+  "siteOrigin": "",
+  "businessConfirmed": false,
+  "business": {
+    "name": "AJ Autos",
+    "telephone": "+447496297013",
+    "email": "archiepaulfryatt@gmail.com",
+    "streetAddress": "Chequers Garage, Lower Farm Road",
+    "addressLocality": "Ringshall, Needham Market",
+    "postalCode": "IP14 2JB",
+    "addressCountry": "GB",
+    "openingHoursSpecification": [],
+    "sameAs": ["https://www.facebook.com/profile.php?id=61583427629130"]
+  }
+}

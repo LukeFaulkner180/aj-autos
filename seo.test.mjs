@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import { metadata, validateConfig, applyMetadata, sitemap, robots, pages } from './scripts/build-seo.mjs';
+import { readFile } from 'node:fs/promises';
+const config = JSON.parse(await readFile(new URL('./seo.config.json', import.meta.url), 'utf8'));
+assert.equal(config.mode, 'preview');
+for (const file of Object.keys(pages)) {
+  const result = metadata(file, config);
+  assert.equal(result.indexable, false);
+  assert.ok(result.tags.includes('noindex, nofollow'));
+  assert.ok(!result.tags.includes('application/ld+json'));
+  assert.ok(!result.tags.includes('rel="canonical"'));
+}
+assert.equal(sitemap(config), null);
+assert.ok(!robots(config).includes('Disallow: /'));
+const production = { ...config, mode: 'production', businessConfirmed: true, siteOrigin: 'https://confirmed-aj-business.test' };
+assert.equal(validateConfig(production).production, true);
+assert.ok(metadata('contact.html', production).tags.includes('BreadcrumbList'));
+assert.ok(metadata('index.html', production).canonical.endsWith('/'));
+assert.equal(metadata('admin.html', production).indexable, false);
+assert.equal(metadata('vehicle.html', production).indexable, false);
+assert.equal(metadata('car-ford-fiesta.html', production).indexable, false);
+assert.equal((sitemap(production).match(/<url>/g) || []).length, 6);
+assert.ok(!sitemap(production).includes('admin.html'));
+assert.throws(() => validateConfig({ ...production, businessConfirmed: false }), /Confirm/);
+assert.throws(() => validateConfig({ ...production, siteOrigin: 'https://example.com' }), /confirmed/);
+assert.throws(() => validateConfig({ ...production, siteOrigin: 'http://localhost:5500' }), /HTTPS/);
+const original = '<head><title>Old</title><meta name="robots" content="index"><script type="application/ld+json">{}</script><script src="script.js" defer></script></head>';
+const once = applyMetadata(original, 'index.html', config);
+const twice = applyMetadata(once, 'index.html', config);
+assert.equal((twice.match(/<title>/g) || []).length, 1);
+assert.equal((twice.match(/name="robots"/g) || []).length, 1);
+assert.ok(twice.includes('src="script.js"'));
+assert.ok(!twice.includes('application/ld+json'));
+console.log('PASS: preview indexing, unique metadata, confirmed production URLs, schema, sitemap, private-page exclusions and repeatable SEO generation.');

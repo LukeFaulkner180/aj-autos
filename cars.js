@@ -24,7 +24,8 @@ window.AJ_CARS = [
       "Alloy wheels",
       "Air conditioning",
       "Cruise control"
-    ]
+    ],
+    "description": "A versatile five-door hatchback with a comfortable cabin and useful everyday features. This example pairs a 1.4-litre petrol engine with a manual gearbox, alongside Bluetooth, parking sensors and cruise control.\n\nInterested in a closer look? Contact AJ Autos to discuss your requirements and arrange a viewing. This listing, its imagery and all specifications are illustrative for the client presentation."
   },
   {
     "id": "audi-a3",
@@ -50,7 +51,8 @@ window.AJ_CARS = [
       "Alloy wheels",
       "Rear parking sensors",
       "Multifunction steering wheel"
-    ]
+    ],
+    "description": "A smart five-door hatchback that combines a compact footprint with a refined interior. This example specification includes an automatic gearbox, dual-zone climate control, rear parking sensors and Bluetooth connectivity.\n\nContact AJ Autos to discuss your next car and arrange a viewing. This vehicle, its price, imagery and equipment are examples for the client presentation."
   },
   {
     "id": "bmw-3-series",
@@ -76,7 +78,8 @@ window.AJ_CARS = [
       "Climate control",
       "Alloy wheels",
       "Parking sensors"
-    ]
+    ],
+    "description": "A spacious saloon with a sporting look and a specification designed for comfortable journeys. This example features an automatic gearbox, navigation, climate control and parking sensors.\n\nSpeak to AJ Autos to discuss what you need from your next car. This is an illustrative vehicle listing; availability, condition, history and equipment would be confirmed on actual stock."
   },
   {
     "id": "ford-fiesta",
@@ -102,7 +105,8 @@ window.AJ_CARS = [
       "Alloy wheels",
       "USB connection",
       "Multifunction steering wheel"
-    ]
+    ],
+    "description": "An easy-to-place five-door hatchback with a lively design and a practical cabin. The example specification includes Bluetooth, a heated front windscreen, air conditioning and a USB connection.\n\nArrange a conversation with AJ Autos if you are looking for your next everyday car. This listing uses an illustrative price, mileage, specification and generated vehicle image for demonstration."
   },
   {
     "id": "nissan-qashqai",
@@ -128,7 +132,8 @@ window.AJ_CARS = [
       "Climate control",
       "Alloy wheels",
       "Cruise control"
-    ]
+    ],
+    "description": "A family-sized crossover with five doors, a raised driving position and room for the everyday essentials. This example is shown with navigation, a parking camera, climate control and cruise control.\n\nContact AJ Autos to talk through your requirements or arrange a viewing. This vehicle, its imagery, price and equipment are illustrative for this presentation."
   },
   {
     "id": "mini-cooper",
@@ -154,6 +159,7 @@ window.AJ_CARS = [
       "Alloy wheels",
       "USB connection",
       "Multifunction steering wheel"
-    ]
+    ],
+    "description": "A compact three-door hatchback with a distinctive look and a contrasting roof. The example specification includes Bluetooth, air conditioning, alloy wheels and a multifunction steering wheel.\n\nGet in touch with AJ Autos to discuss your next car. This is a demonstration listing with an illustrative price, mileage, specification and generated image."
   }
 ];

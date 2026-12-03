@@ -1,0 +1,3 @@
+# Client preview: every HTML page carries noindex
+User-agent: *
+Allow: /

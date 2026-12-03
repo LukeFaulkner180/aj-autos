@@ -21,6 +21,8 @@
     if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) throw new Error('Invalid vehicle identifier.');
     const status = input.status || (seed ? 'available' : 'draft');
     if (!STATUSES.includes(status)) throw new Error('Choose a valid listing status.');
+    const partial = ['draft', 'archived'].includes(status);
+    const optionalNumber = (value, min, max, label, integer = false) => partial && (value === '' || value === null || value === undefined) ? null : numeric(value, min, max, label, integer);
     const fuel = text(input.fuel, 30), transmission = text(input.transmission, 30);
     if (!['Petrol', 'Diesel', 'Hybrid', 'Electric', 'Other'].includes(fuel)) throw new Error('Choose a fuel type.');
     if (!['Manual', 'Automatic'].includes(transmission)) throw new Error('Choose a transmission.');
@@ -35,21 +37,21 @@
     if (PUBLIC_STATUSES.includes(status) && !photos.length && image === null) throw new Error('Add a photo or select a demo image before listing this car.');
     const features = Array.isArray(input.features) ? input.features : String(input.features || '').split(/\r?\n/);
     return {
-      id, make, model, trim: text(input.trim),
-      year: numeric(input.year, 1980, new Date().getFullYear() + 1, 'Year', true),
-      price: numeric(input.price, 1, 1000000, 'Price'),
-      mileage: numeric(input.mileage, 0, 1000000, 'Mileage', true),
+      id, make, model, trim: text(input.trim), stockRef: text(input.stockRef, 30).toUpperCase(),
+      year: optionalNumber(input.year, 1980, new Date().getFullYear() + 1, 'Year', true),
+      price: optionalNumber(input.price, 1, 1000000, 'Price'),
+      mileage: optionalNumber(input.mileage, 0, 1000000, 'Mileage', true),
       fuel, transmission, body: text(input.body || 'Hatchback', 40), engine: text(input.engine, 20),
       doors: numeric(input.doors ?? 5, 2, 7, 'Doors', true), seats: numeric(input.seats ?? 5, 1, 9, 'Seats', true),
       colour: text(input.colour, 60), headline: text(input.headline, 160), description,
       features: features.map(value => text(value, 150)).filter(Boolean).slice(0, 30),
       image, photos: [...photos], status, featured: Boolean(input.featured),
-      demo: input.demo === undefined ? true : Boolean(input.demo), updatedAt: text(input.updatedAt, 40)
+      demo: input.demo === undefined ? true : Boolean(input.demo), updatedAt: text(input.updatedAt, 40), createdAt: text(input.createdAt || input.updatedAt, 40)
     };
   }
 
   function createStore({ seed = [], storage = null, now = () => new Date().toISOString(), makeId } = {}) {
-    const seeds = seed.map((car, index) => normaliseCar({ ...car, featured: index < 3, demo: true }, { seed: true }));
+    const seeds = seed.map((car, index) => normaliseCar({ ...car, stockRef: car.stockRef || `AJ-${String(index + 1).padStart(4, '0')}`, featured: index < 3, demo: true }, { seed: true }));
     const listeners = new Set();
     let problem = '';
     function read() {
@@ -79,6 +81,8 @@
       const previous = read();
       if (problem) throw new Error(problem);
       if (expectedRevision !== undefined && previous.revision !== expectedRevision) throw new Error('Inventory changed in another tab. Reopen this listing before saving.');
+      const references = cars.map(car => car.stockRef).filter(Boolean);
+      if (new Set(references).size !== references.length) throw new Error('This stock reference is already used by another vehicle.');
       const next = { version: 3, revision: previous.revision + 1, cars };
       const json = JSON.stringify(next);
       if (json.length > MAX_BYTES) throw new Error('The local photo store is full. Remove some photos or export a backup before adding more.');
@@ -89,8 +93,24 @@
     }
     function upsert(input, expectedRevision) {
       const state = read();
-      const id = input.id || (makeId ? makeId() : `car-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
-      const car = normaliseCar({ ...input, id, updatedAt: now() });
+      let id = input.id;
+      if (!id) {
+        for (let attempt = 0; attempt < 20; attempt += 1) {
+          id = makeId ? makeId() : `car-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+          if (!state.cars.some(car => car.id === id)) break;
+          id = null;
+        }
+        if (!id) throw new Error('A unique vehicle reference could not be created. Please try again.');
+      }
+      const existing = state.cars.find(car => car.id === id);
+      let reference = String(input.stockRef || existing?.stockRef || '').trim();
+      if (!reference) {
+        let next = 1;
+        const used = new Set(state.cars.map(car => car.stockRef));
+        while (used.has(`AJ-${String(next).padStart(4, '0')}`)) next += 1;
+        reference = `AJ-${String(next).padStart(4, '0')}`;
+      }
+      const car = normaliseCar({ ...input, stockRef: reference, id, createdAt: existing?.createdAt || input.createdAt || now(), updatedAt: now() });
       const index = state.cars.findIndex(item => item.id === id);
       const cars = [...state.cars];
       if (index < 0) cars.unshift(car); else cars[index] = car;
@@ -106,6 +126,19 @@
         const car = this.get(id);
         if (!car) throw new Error('Vehicle not found.');
         return upsert({ ...car, status }, expectedRevision);
+      },
+      duplicate(id, expectedRevision) {
+        const car = this.get(id);
+        if (!car) throw new Error('Vehicle not found.');
+        return upsert({ ...car, id: undefined, stockRef: '', createdAt: '', status: 'draft', featured: false }, expectedRevision);
+      },
+      changeManyStatuses(ids, status, expectedRevision) {
+        if (!STATUSES.includes(status)) throw new Error('Choose a valid listing status.');
+        const selected = new Set(ids);
+        const state = read();
+        if (!selected.size || [...selected].some(id => !state.cars.some(car => car.id === id))) throw new Error('Select valid vehicles first.');
+        const cars = state.cars.map(car => selected.has(car.id) ? normaliseCar({ ...car, status, updatedAt: now() }) : car);
+        return commit(cars, expectedRevision);
       },
       exportJSON: () => JSON.stringify({ version: 3, exportedAt: now(), cars: snapshot().cars }, null, 2),
       importJSON(text, expectedRevision) {
@@ -124,7 +157,19 @@
       notify: () => listeners.forEach(fn => fn())
     };
   }
-  const api = { createStore, normaliseCar, STATUSES, PUBLIC_STATUSES, KEY };
+  function listingReadiness(car = {}) {
+    const validNumber = (value, min, max, integer = false) => value !== '' && value !== null && value !== undefined && Number.isFinite(Number(value)) && Number(value) >= min && Number(value) <= max && (!integer || Number.isInteger(Number(value)));
+    const items = [
+      { label: 'Make and model', done: Boolean(String(car.make || '').trim() && String(car.model || '').trim()) },
+      { label: 'Year and mileage', done: validNumber(car.year, 1980, new Date().getFullYear() + 1, true) && validNumber(car.mileage, 0, 1000000, true) },
+      { label: 'Asking price', done: validNumber(car.price, 1, 1000000) },
+      { label: 'Vehicle description', done: Boolean(String(car.description || '').trim()) },
+      { label: 'Cover photo', done: Boolean(car.photos?.length || (Number.isInteger(car.image) && car.image >= 0 && car.image <= 5)) }
+    ];
+    const complete = items.filter(item => item.done).length;
+    return { items, complete, total: items.length, score: complete * 20 };
+  }
+  const api = { createStore, normaliseCar, listingReadiness, STATUSES, PUBLIC_STATUSES, KEY };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AJInventory = api;
   if (typeof document !== 'undefined') {
