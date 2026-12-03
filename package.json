@@ -8,6 +8,6 @@
     "start": "node serve.mjs",
     "seo": "node scripts/build-seo.mjs",
     "check": "node --check script.js && node --check cars.js && node --check inventory-store.js && node --check inventory-ui.js && node --check admin.js && node --check serve.mjs && npm test",
-    "test": "node inventory.test.cjs && node stock.test.cjs && node controller.test.cjs && node seo.test.mjs"
+    "test": "node inventory.test.cjs && node stock.test.cjs && node controller.test.cjs && node admin-controller.test.cjs && node seo.test.mjs"
   }
 }

@@ -378,6 +378,10 @@ input:focus, select:focus, textarea:focus { outline: 3px solid #488fe625; border
   .car-meta { gap: 9px 12px; }
   .car-meta li { font-size: .8rem; }
 }
+@media(max-width:650px) {
+  .hero-search label, .filter-panel label, .mobile-callbar a { font-size: .875rem; }
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 1rem; }
+}
 @media print {
   .showroom-shortcuts, .gallery-zoom, .photo-lightbox, .filter-chips, .mobile-filter-toggle { display: none !important; }
   .car-grid[data-car-grid] { grid-template-columns: repeat(2, 1fr); grid-auto-flow: row; overflow: visible; }

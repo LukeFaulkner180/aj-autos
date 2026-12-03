@@ -272,6 +272,20 @@ input.owner-select { width: 17px; height: 17px; min-height: 17px; padding: 0; ma
   .backup-grid h2 { font-size: 1.35rem; }
   .owner-footer { font-size: .65rem; padding-top: 28px; }
 }
+/* Keep labels and actions readable across the owner workspace. */
+.owner-body label, .owner-body .admin-inventory-filters label, .owner-body .owner-table th { font-size: .875rem; }
+.owner-body .owner-row-actions > button, .owner-body .owner-row-actions > a, .owner-body .row-menu summary,
+.owner-body .row-menu > div button, .owner-body .feature-suggestions button, .owner-body .owner-photo button,
+.owner-body .owner-savebar .button, .owner-body .bulk-toolbar .button, .owner-body .bulk-toolbar select,
+.owner-body .owner-topbar .button { font-size: .875rem; min-height: 44px; }
+.owner-body .owner-row-actions { align-items: flex-start; }
+.owner-body .row-menu summary { display: flex; align-items: center; }
+.owner-body .admin-stat > span { font-size: .875rem; }
+@media(max-width:650px) {
+  .owner-body .owner-fieldset input:not([type="checkbox"]), .owner-body .owner-fieldset select,
+  .owner-body .owner-fieldset textarea, .owner-body .admin-inventory-filters input,
+  .owner-body .admin-inventory-filters select { font-size: 1rem; }
+}
 @media print {
   .admin-sidebar, .owner-topbar, .owner-demo-message, .owner-savebar, .owner-row-actions, .bulk-toolbar, .owner-select-cell { display: none !important; }
   .owner-body .admin-shell { display: block; }

@@ -106,6 +106,8 @@
     document.querySelectorAll('[data-admin-panel]').forEach(element => { element.hidden = element.dataset.adminPanel !== name; });
     document.querySelectorAll('.admin-sidebar [data-admin-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.adminView === name)));
     document.querySelector('.admin-main').scrollIntoView({ behavior: 'auto', block: 'start' });
+    const heading = document.querySelector(`[data-admin-panel="${name}"] h1`);
+    if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
   }
   function updatedLabel(value) {
     const date = new Date(value);
