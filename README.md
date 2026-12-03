@@ -33,9 +33,11 @@ Open http://127.0.0.1:5173/. Stop with Ctrl+C. To use another port in PowerShell
 
 Search supports words in any order, make, maximum price, body style, minimum year, fuel, transmission and saved cars. Filters work together and update the URL. Mobile filters can be expanded and collapsed. Vehicle photos have a keyboard-accessible larger view. Original generated PNGs are retained as source assets; the website uses JPEG versions, reducing the three main image downloads from approximately 6.5 MB to 0.67 MB.
 
-## Owner dashboard
+## AJ Autos Stockroom
 
 Choose **Owner dashboard** in the preview bar or footer, or open `admin.html`.
+
+The owner area has its own dealer identity: a numbered horizontal masthead, a photographic forecourt spotlight, a live stock-status strip and a vehicle card for each listing. Status shortcuts open the matching stock list. The listing form is arranged as a numbered vehicle job sheet with details, description and photography, alongside publication controls and a live customer preview. The Backups page keeps exporting and restoring inventory in two clear actions.
 
 - Overview with active stock, stock value, draft and sold counts.
 - Searchable inventory, sorting, stock references and last-updated dates.

@@ -46,19 +46,23 @@ const selectors = [
   '.admin-main', '[data-storage-warning]', '#admin-search', '#admin-status', '#admin-sort',
   '[data-owner-inventory]', '[data-inventory-count]', '[data-recent-inventory]', '[data-needs-attention]',
   '#owner-photos', '[data-photo-drop]', '#owner-bulk-status', '[data-clear-selection]',
-  '[data-view-drafts]', '[data-export-stock]', '#owner-import', '[data-import-status]'
+  '[data-view-drafts]', '[data-export-stock]', '#owner-import', '[data-import-status]', '[data-forecourt-spotlight]'
 ];
 const nodes = new Map(selectors.map(selector => [selector, new Element()]));
 nodes.set('#owner-form', form); nodes.get('#admin-sort').value = 'recent';
 const withData = (key, value) => { const element = new Element(); element.dataset[key] = value; return element; };
-const stats = ['total', 'available', 'value', 'draft', 'sold'].map(value => withData('stat', value));
+const stats = ['total', 'available', 'availableOnly', 'reserved', 'value', 'draft', 'sold'].map(value => withData('stat', value));
+const statuses = ['', 'available', 'reserved', 'draft', 'sold', 'archived'];
+const statusCounts = statuses.map(value => withData('statusCount', value));
+const statusTabs = statuses.map(value => withData('stockStatus', value));
 const panels = ['dashboard', 'inventory', 'editor', 'backup'].map(value => withData('adminPanel', value));
 const nav = ['dashboard', 'inventory', 'editor', 'backup'].map(value => withData('adminView', value));
 const groups = new Map([
   ['[data-dirty-label]', [new Element()]], ['[data-completeness]', [new Element()]],
   ['[data-admin-panel]', panels], ['.admin-sidebar [data-admin-view]', nav], ['[data-admin-view]', nav],
   ['[data-save-button]', [new Element(), new Element()]], ['[data-stat]', stats],
-  ['[data-draft-count]', [new Element()]], ['[data-total-count]', [new Element()]], ['[data-select-car]', []]
+  ['[data-draft-count]', [new Element()]], ['[data-total-count]', [new Element()]], ['[data-select-car]', []],
+  ['[data-status-count]', statusCounts], ['.stock-status-tabs [data-stock-status]', statusTabs]
 ]);
 const docEvents = new Map();
 const document = {
@@ -86,6 +90,10 @@ const store = window.AJStock;
 const output = () => nodes.get('[data-owner-form-status]').textContent;
 assert.equal(stats.find(element => element.dataset.stat === 'available').textContent, 6);
 assert.ok(nodes.get('[data-owner-inventory]').innerHTML.includes('Volkswagen'));
+assert.ok(nodes.get('[data-owner-inventory]').innerHTML.includes('stock-card-photo'));
+assert.ok(nodes.get('[data-forecourt-spotlight]').innerHTML.includes('Volkswagen Golf'));
+assert.ok(!nodes.get('[data-recent-inventory]').innerHTML.includes('Volkswagen Golf'), 'The spotlight is not repeated in the recent line-up');
+assert.equal(statusCounts.find(element => element.dataset.statusCount === 'available').textContent, '6');
 
 nav.find(element => element.dataset.adminView === 'editor').click();
 assert.equal(document.body.dataset.ownerPanel, 'editor');
@@ -125,4 +133,24 @@ store.changeStatus('audi-a3', 'reserved', store.snapshot().revision);
 form.requestSubmit();
 assert.ok(output().includes('another tab'));
 assert.equal(store.get(golf.id).price, 9295, 'A stale editor cannot overwrite newer inventory');
-console.log('PASS: owner-controller startup, dashboard, draft creation, publishing validation, save/edit, sold removal, duplication and stale-editor protection.');
+
+delegated('click', '[data-stock-status]', { stockStatus: 'reserved' });
+assert.equal(document.body.dataset.ownerPanel, 'inventory');
+assert.equal(nodes.get('#admin-status').value, 'reserved');
+assert.ok(nodes.get('[data-owner-inventory]').innerHTML.includes('Audi A3'));
+assert.ok(!nodes.get('[data-owner-inventory]').innerHTML.includes('Volkswagen Golf'));
+assert.equal(statusTabs.find(element => element.dataset.stockStatus === 'reserved').attributes['aria-pressed'], 'true');
+assert.equal(stats.find(element => element.dataset.stat === 'reserved').textContent, 1);
+nodes.get('#admin-search').value = 'not-in-stock'; nodes.get('#admin-search').fire('input');
+assert.ok(nodes.get('[data-owner-inventory]').innerHTML.includes('No matching vehicles'));
+nodes.get('#admin-search').value = ''; nodes.get('#admin-search').fire('input');
+const selections = ['volkswagen-golf', 'audi-a3'].map(id => withData('selectCar', id));
+groups.set('[data-select-car]', selections);
+for (const selection of selections) delegated('change', '[data-select-car]', selection.dataset, { checked: true });
+nodes.get('#owner-bulk-status').value = 'archived';
+nodes.get('[data-apply-bulk]').click();
+assert.equal(store.get('volkswagen-golf').status, 'archived');
+assert.equal(store.get('audi-a3').status, 'archived');
+assert.equal(statusCounts.find(element => element.dataset.statusCount === 'archived').textContent, '2');
+assert.equal(stats.find(element => element.dataset.stat === 'reserved').textContent, 0);
+console.log('PASS: stockroom startup, live spotlight/counts, draft creation, publishing validation, edit/sold/duplicate, status navigation, empty state, bulk changes and stale-editor protection.');

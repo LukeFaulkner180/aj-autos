@@ -99,7 +99,8 @@
     showPhotos();
   }
   function showPanel(name, id = null) {
-    if (panel === 'editor' && dirty && !window.confirm('Leave this listing without saving your changes?')) return;
+    if (!['dashboard', 'inventory', 'editor', 'backup'].includes(name)) return false;
+    if (panel === 'editor' && dirty && !window.confirm('Leave this listing without saving your changes?')) return false;
     if (name === 'editor') openEditor(id);
     panel = name;
     document.body.dataset.ownerPanel = name;
@@ -108,14 +109,23 @@
     document.querySelector('.admin-main').scrollIntoView({ behavior: 'auto', block: 'start' });
     const heading = document.querySelector(`[data-admin-panel="${name}"] h1`);
     if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+    return true;
   }
   function updatedLabel(value) {
     const date = new Date(value);
     return value && Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(date) : 'Sample listing';
   }
+  function spotlight(car) {
+    if (!car) return `<div class="spotlight-empty">${render.icon('car')}<h3>The next car starts here.</h3><p>Add a vehicle or finish a draft to get it onto the forecourt.</p></div>`;
+    const name = render.escape(`${car.make} ${car.model}`);
+    return `<div class="spotlight-photo">${render.photo(car)}</div><div class="spotlight-topline"><span class="spotlight-tag">IN FOCUS${car.demo ? ' / EXAMPLE VEHICLE' : ''}</span><button type="button" class="spotlight-edit" data-edit-car="${car.id}" aria-label="Edit ${name}">Edit listing</button></div><div class="spotlight-content"><div><div class="spotlight-reference">${render.escape(car.stockRef || 'AJ AUTOS')} / ${statusNames[car.status].toUpperCase()}</div><h3>${name}</h3><p>${render.escape(car.year)} · ${render.escape(car.trim)}</p></div><div class="spotlight-price">${render.money(car.price)}<small>${car.demo ? 'Sample asking price' : 'Asking price'}</small></div></div>`;
+  }
   function rows(cars, selectable = false) {
-    if (!cars.length) return '<div class="admin-empty"><h3>No matching vehicles.</h3><p>Add a vehicle or try another search.</p><button class="button" type="button" data-start-listing>Add a vehicle</button></div>';
-    return `<div class="owner-table-wrap"><table class="owner-table" role="table"><thead><tr role="row">${selectable ? '<th scope="col" class="owner-select-cell"><input class="owner-select" type="checkbox" data-select-all aria-label="Select all visible vehicles"></th>' : ''}<th scope="col">Vehicle</th><th scope="col">Asking price</th><th scope="col">Status</th><th scope="col">Manage</th></tr></thead><tbody>${cars.map(car => `<tr role="row">${selectable ? `<td class="owner-select-cell" role="cell"><input class="owner-select" type="checkbox" data-select-car="${car.id}" aria-label="Select ${render.escape(car.make)} ${render.escape(car.model)}" ${selectedIds.has(car.id) ? 'checked' : ''}></td>` : ''}<td role="cell" data-label="Vehicle"><div class="owner-row-car"><div class="owner-thumb">${render.photo(car)}</div><div><strong>${render.escape(car.make)} ${render.escape(car.model)}</strong><span>${car.year ?? 'Year to add'} · ${car.mileage === null ? 'Mileage to add' : render.number(car.mileage) + ' miles'}</span><small>${render.escape(car.stockRef || 'Reference to add')} · ${updatedLabel(car.updatedAt)}</small></div></div></td><td role="cell" data-label="Price" class="owner-price">${car.price === null ? 'Price to add' : render.money(car.price)}</td><td role="cell" data-label="Status"><span class="status-label status-${car.status}">${statusNames[car.status]}</span>${car.demo ? '<span class="owner-example-label">Example</span>' : ''}</td><td role="cell" data-label="Manage"><div class="owner-row-actions"><button type="button" data-edit-car="${car.id}" aria-label="Edit ${render.escape(car.make)} ${render.escape(car.model)}">Edit</button><a href="${render.url(car)}&preview=1" target="_blank" rel="noopener" aria-label="Preview ${render.escape(car.make)} ${render.escape(car.model)}">Preview</a><details class="row-menu"><summary>More</summary><div><button type="button" data-duplicate-car="${car.id}">Duplicate as draft</button>${car.status === 'archived' ? `<button type="button" data-state-car="${car.id}" data-next-state="draft">Restore as draft</button>` : `<button type="button" data-state-car="${car.id}" data-next-state="${car.status === 'sold' ? 'available' : 'sold'}">${car.status === 'sold' ? 'Relist vehicle' : 'Mark as sold'}</button><button type="button" data-state-car="${car.id}" data-next-state="archived">Archive listing</button>`}</div></details></div></td></tr>`).join('')}</tbody></table></div>`;
+    if (!cars.length) return '<div class="admin-empty"><h3>No matching vehicles.</h3><p>Try a different search or start a new listing.</p><button class="button" type="button" data-start-listing>Add a vehicle</button></div>';
+    return `<div class="owner-vehicle-grid">${cars.map(car => {
+      const name = render.escape(`${car.make} ${car.model}`);
+      return `<article class="stock-card" data-stock-card="${car.id}"><div class="stock-card-photo"><a href="${render.url(car)}&preview=1" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${render.photo(car)}</a><div class="stock-card-labels"><span class="status-label status-${car.status}">${statusNames[car.status]}</span>${car.demo ? '<span class="owner-example-label">Example vehicle</span>' : ''}</div><span class="stock-reference">${render.escape(car.stockRef || 'REFERENCE TO ADD')}</span>${selectable ? `<label class="stock-card-select"><input class="owner-select" type="checkbox" data-select-car="${car.id}" aria-label="Select ${name}" ${selectedIds.has(car.id) ? 'checked' : ''}></label>` : ''}</div><div class="stock-card-body"><p class="stock-card-year">${car.year ?? 'Year to add'} · ${render.escape(car.body)}</p><h3>${name}</h3><p class="stock-card-trim">${render.escape(car.trim || 'Version to add')}</p><div class="stock-card-spec"><span>${car.mileage === null ? 'Mileage to add' : render.number(car.mileage) + ' miles'}</span><span>${render.escape(car.fuel)}</span><span>${render.escape(car.transmission)}</span></div><div class="stock-card-price"><strong>${render.money(car.price)}</strong><span>${car.demo ? 'Sample price' : 'Asking price'}</span></div><p class="stock-card-updated">${car.updatedAt ? 'UPDATED ' : ''}${updatedLabel(car.updatedAt)}</p><div class="owner-row-actions"><button type="button" data-edit-car="${car.id}" aria-label="Edit ${name}">Edit listing</button><a href="${render.url(car)}&preview=1" target="_blank" rel="noopener" aria-label="Preview ${name}">Preview</a><details class="row-menu"><summary>More<span class="sr-only"> actions for ${name}</span></summary><div><button type="button" data-duplicate-car="${car.id}">Duplicate as draft</button>${car.status === 'archived' ? `<button type="button" data-state-car="${car.id}" data-next-state="draft">Restore as draft</button>` : `<button type="button" data-state-car="${car.id}" data-next-state="${car.status === 'sold' ? 'available' : 'sold'}">${car.status === 'sold' ? 'Relist vehicle' : 'Mark as sold'}</button><button type="button" data-state-car="${car.id}" data-next-state="archived">Archive listing</button>`}</div></details></div></div></article>`;
+    }).join('')}</div>`;
   }
   function renderInventory() {
     const state = store.snapshot();
@@ -131,11 +141,20 @@
     for (const id of selectedIds) if (!state.cars.some(car => car.id === id)) selectedIds.delete(id);
     document.querySelector('[data-owner-inventory]').innerHTML = rows(filtered, true);
     document.querySelector('[data-inventory-count]').textContent = `${filtered.length} ${filtered.length === 1 ? 'vehicle' : 'vehicles'}`;
-    document.querySelector('[data-recent-inventory]').innerHTML = rows([...state.cars].sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt))).slice(0, 4));
+    const recent = [...state.cars].sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+    const focused = recent.find(car => ['available', 'reserved'].includes(car.status));
+    const focus = document.querySelector('[data-forecourt-spotlight]');
+    if (focus) focus.innerHTML = spotlight(focused);
+    const remainder = recent.filter(car => car.id !== focused?.id && car.status !== 'archived').slice(0, 3);
+    document.querySelector('[data-recent-inventory]').innerHTML = remainder.length ? rows(remainder) : '<div class="admin-empty"><h3>Room for the next one.</h3><p>Start another listing when the next vehicle arrives.</p><button class="button" type="button" data-start-listing>Add a vehicle</button></div>';
+    document.querySelectorAll('[data-status-count]').forEach(element => { element.textContent = String(element.dataset.statusCount ? state.cars.filter(car => car.status === element.dataset.statusCount).length : state.cars.length); });
+    document.querySelectorAll('.stock-status-tabs [data-stock-status]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.stockStatus === status)));
     const active = state.cars.filter(car => ['available', 'reserved'].includes(car.status));
     const statistics = {
       total: state.cars.filter(car => car.status !== 'archived').length,
       available: active.length,
+      availableOnly: state.cars.filter(car => car.status === 'available').length,
+      reserved: state.cars.filter(car => car.status === 'reserved').length,
       value: render.money(active.reduce((sum, car) => sum + car.price, 0)),
       draft: state.cars.filter(car => car.status === 'draft').length,
       sold: state.cars.filter(car => car.status === 'sold').length
@@ -144,7 +163,7 @@
     document.querySelectorAll('[data-draft-count]').forEach(element => { element.textContent = statistics.draft; });
     document.querySelectorAll('[data-total-count]').forEach(element => { element.textContent = statistics.total; });
     const incomplete = state.cars.filter(car => car.status === 'draft' && window.AJInventory.listingReadiness(car).score < 100);
-    document.querySelector('[data-needs-attention]').textContent = incomplete.length ? `${incomplete.length} ${incomplete.length === 1 ? 'draft needs' : 'drafts need'} a few more details.` : 'Your listings are ready for their next step.';
+    document.querySelector('[data-needs-attention]').textContent = incomplete.length ? `${incomplete.length} ${incomplete.length === 1 ? 'draft needs' : 'drafts need'} a few more details before going on sale.` : statistics.draft ? 'The essentials are in place. Give your drafts a final check before listing.' : 'No drafts waiting. Start the next listing when you are ready.';
     syncSelection();
   }
   document.querySelectorAll('[data-admin-view]').forEach(button => button.addEventListener('click', () => showPanel(button.dataset.adminView)));
@@ -152,6 +171,14 @@
   document.querySelector('#admin-status').addEventListener('change', () => { selectedIds.clear(); renderInventory(); });
   document.querySelector('#admin-sort').addEventListener('change', renderInventory);
   document.addEventListener('click', event => {
+    const statusFilter = event.target.closest('[data-stock-status]');
+    if (statusFilter) {
+      if (panel !== 'inventory' && !showPanel('inventory')) return;
+      selectedIds.clear();
+      document.querySelector('#admin-status').value = statusFilter.dataset.stockStatus;
+      renderInventory();
+      return;
+    }
     const edit = event.target.closest('[data-edit-car]');
     if (edit) showPanel('editor', edit.dataset.editCar);
     if (event.target.closest('[data-start-listing]')) showPanel('editor');
@@ -247,7 +274,7 @@
     catch (error) { notice(error.message, true); }
   });
   document.querySelector('[data-clear-selection]').addEventListener('click', () => { selectedIds.clear(); renderInventory(); });
-  document.querySelector('[data-view-drafts]').addEventListener('click', () => { showPanel('inventory'); document.querySelector('#admin-status').value = 'draft'; renderInventory(); });
+  document.querySelector('[data-view-drafts]').addEventListener('click', () => { if (!showPanel('inventory')) return; selectedIds.clear(); document.querySelector('#admin-status').value = 'draft'; renderInventory(); });
   document.addEventListener('keydown', event => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's' && panel === 'editor') { event.preventDefault(); form.requestSubmit(); } });
   document.querySelector('[data-export-stock]').addEventListener('click', () => {
     const url = URL.createObjectURL(new Blob([store.exportJSON()], { type: 'application/json' }));
