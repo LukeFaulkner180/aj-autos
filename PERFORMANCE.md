@@ -16,6 +16,8 @@ Google PageSpeed Insights mobile tests against the published GitHub Pages previe
 
 These are simulated initial mobile loads on slow 4G, not measured timings for this user's page switches. No field data was available. The high baseline scores mean a large score increase is not expected; reducing the work between pages is the focus.
 
+The [published speed update retest](https://pagespeed.web.dev/analysis/https-lukefaulkner180-github-io-aj-autos/2cgcdqcbjumoq1t0v5w0i6?form_factor=mobile), captured at 14:25 GMT, scored **100/100** for mobile performance: FCP **0.9 s**, LCP **1.2 s**, speed index **1.1 s**, blocking time **0 ms**, layout shift **0**. This run predates the small static review carousel addition. Test runs vary; these are not guaranteed visitor timings.
+
 ## Changes
 
 | Resource | Before | After |
@@ -29,6 +31,8 @@ These are simulated initial mobile loads on slow 4G, not measured timings for th
 Sizes above are encoded file bytes; actual transfers include HTTP overhead and depend on which responsive and lazy images the browser requests. Original source images are retained but no longer used by these visible image elements. The CSS fallback image sheet is disabled on the individual-image cards.
 
 The homepage prioritises its responsive hero. Vehicle details prioritise their main image; offscreen cards remain lazy. Maps show an address and directions link immediately and load the external interactive frame on request.
+
+Selected Google review excerpts are rendered into the home and reviews pages at build time. The carousel uses the shared local assets, no third-party widget script, review fetch or avatar images. Its timer runs only when visible and pauses during interaction and for reduced-motion preferences.
 
 All public pages reference the same fingerprinted CSS and JavaScript. Browser caching can reuse them between pages, while changed contents produce new filenames. Hover/focus hints prepare only a small number of same-site public destinations; admin and external destinations are excluded. Save Data, slow 2G connections and hidden documents disable preparation. Browsers can ignore prefetch hints.
 

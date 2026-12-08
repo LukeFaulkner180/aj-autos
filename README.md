@@ -72,7 +72,11 @@ Contact and service forms validate the visitor's details, prepare a message and 
 
 Calls/texts use **07496 297013**. Email drafts use **archiepaulfryatt@gmail.com**, published on the existing business website https://www.ajautosuk.com/ (checked 3 December 2026). Confirm that destination with the client before launch.
 
-Google Maps and review links search for **AJ Autos, Ringshall, IP14 2JB**. Embedded maps load only after **Show interactive map** is selected; the address and direct directions link remain available immediately. Confirm the precise Google Business Profile and map pin before launch. No review text, rating or customer names have been invented. External maps, reviews and Facebook need internet access.
+Embedded maps load only after **Show interactive map** is selected; the address and direct directions link remain available immediately. Confirm the map pin before launch. External maps, reviews and Facebook need internet access.
+
+The home and reviews pages show three short, genuine review excerpts in a scrolling card section. The dealership's Google listing was checked on **8 December 2026**: **4.7/5 from 41 reviews**, matching its phone number and Chequers Garage address. The separate repairs listing had no reviews at that time. `reviews.json` stores the checked rating, date, source link, author names, stars and short excerpts. Each card and the overall rating link open the dealership's Google reviews page. This is a dated selection, not a live review feed. No review text, rating or customer names have been invented.
+
+The carousel supports native touch scrolling, keyboard links, arrows and pause/play. Automatic scrolling pauses on hover, focus, touch interaction and hidden pages; it runs only while the section is visible. Reduced-motion preferences disable automatic movement by default. There is no external widget, photo request, API key or review subscription. Update the snapshot from the genuine listing in `reviews.json`, then run `npm run build` to regenerate both sections. `scripts/build-reviews.mjs` escapes review data into static HTML before asset bundling.
 
 ## Favicon and SEO
 

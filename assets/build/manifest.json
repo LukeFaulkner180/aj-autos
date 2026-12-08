@@ -2,12 +2,12 @@
   "version": 1,
   "bundles": {
     "site": {
-      "css": "assets/build/site.a990636c1d37.css",
-      "js": "assets/build/site.1d650591005b.js",
-      "cssBytes": 81577,
-      "jsBytes": 65504,
-      "cssGzipBytes": 16979,
-      "jsGzipBytes": 18017,
+      "css": "assets/build/site.038146d30e7a.css",
+      "js": "assets/build/site.2daf59f8880d.js",
+      "cssBytes": 86337,
+      "jsBytes": 68217,
+      "cssGzipBytes": 18111,
+      "jsGzipBytes": 18691,
       "styles": [
         "styles.css",
         "site-polish.css",
@@ -21,15 +21,16 @@
         "chat-store.js",
         "chat-ui.js",
         "chat-widget.js",
-        "navigation.js"
+        "navigation.js",
+        "reviews.js"
       ]
     },
     "owner": {
-      "css": "assets/build/owner.60e1705bf7d2.css",
+      "css": "assets/build/owner.920e9129107f.css",
       "js": "assets/build/owner.4eaaf2c29eda.js",
-      "cssBytes": 118556,
+      "cssBytes": 123316,
       "jsBytes": 67968,
-      "cssGzipBytes": 23879,
+      "cssGzipBytes": 25013,
       "jsGzipBytes": 17872,
       "styles": [
         "styles.css",

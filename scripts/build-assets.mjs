@@ -1,5 +1,5 @@
 // Dependency-free static bundles. Generated assets are committed for Live Server/Pages.
-import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { resolve } from 'node:path';
@@ -31,7 +31,7 @@ export function minifyCSS(source) {
 
 const normalise = text => text.replace(/\r\n/g, '\n');
 const hash = value => createHash('sha256').update(value).digest('hex').slice(0, 12);
-const sourceScripts = ['cars.js', 'inventory-store.js', 'inventory-ui.js', 'script.js', 'chat-store.js', 'chat-ui.js', 'chat-widget.js', 'admin.js', 'admin-chat.js', 'navigation.js'];
+const sourceScripts = ['cars.js', 'inventory-store.js', 'inventory-ui.js', 'script.js', 'chat-store.js', 'chat-ui.js', 'chat-widget.js', 'admin.js', 'admin-chat.js', 'navigation.js', 'reviews.js'];
 const sourceStyles = ['styles.css', 'site-polish.css', 'admin.css', 'chat.css'];
 
 export function rewriteHead(html, { css, js }) {
@@ -47,9 +47,8 @@ export async function buildAssets(root = fileURLToPath(new URL('../', import.met
   const output = resolve(root, 'assets/build');
   await mkdir(output, { recursive: true });
   const manifest = { version: 1, bundles: {} };
-  const used = new Set();
   for (const [name, styleFiles, scriptFiles] of [
-    ['site', ['styles.css', 'site-polish.css', 'chat.css'], ['cars.js', 'inventory-store.js', 'inventory-ui.js', 'script.js', 'chat-store.js', 'chat-ui.js', 'chat-widget.js', 'navigation.js']],
+    ['site', ['styles.css', 'site-polish.css', 'chat.css'], ['cars.js', 'inventory-store.js', 'inventory-ui.js', 'script.js', 'chat-store.js', 'chat-ui.js', 'chat-widget.js', 'navigation.js', 'reviews.js']],
     ['owner', ['styles.css', 'site-polish.css', 'admin.css', 'chat.css'], ['cars.js', 'inventory-store.js', 'inventory-ui.js', 'chat-store.js', 'chat-ui.js', 'admin.js', 'admin-chat.js', 'navigation.js']]
   ]) {
     const styles = await Promise.all(styleFiles.map(path => readFile(resolve(root, path), 'utf8')));
@@ -58,7 +57,6 @@ export async function buildAssets(root = fileURLToPath(new URL('../', import.met
     const js = scripts.map((source, index) => `/* Source: ${scriptFiles[index]} */\n${normalise(source).trim()}\n;`).join('\n');
     const cssName = `${name}.${hash(css)}.css`, jsName = `${name}.${hash(js)}.js`;
     await writeFile(resolve(output, cssName), css); await writeFile(resolve(output, jsName), js);
-    used.add(cssName); used.add(jsName);
     manifest.bundles[name] = { css: `assets/build/${cssName}`, js: `assets/build/${jsName}`, cssBytes: Buffer.byteLength(css), jsBytes: Buffer.byteLength(js), cssGzipBytes: gzipSync(css).length, jsGzipBytes: gzipSync(js).length, styles: styleFiles, scripts: scriptFiles };
   }
   const pages = (await readdir(root)).filter(path => path.endsWith('.html'));
@@ -66,8 +64,7 @@ export async function buildAssets(root = fileURLToPath(new URL('../', import.met
     const path = resolve(root, page), html = await readFile(path, 'utf8');
     await writeFile(path, rewriteHead(html, manifest.bundles[page === 'admin.html' ? 'owner' : 'site']));
   }
-  // Only known generated filenames in this output directory are removed.
-  for (const filename of await readdir(output)) if (/^(site|owner)\.[a-f0-9]{12}\.(css|js)$/.test(filename) && !used.has(filename)) await unlink(resolve(output, filename));
+  // Keep prior fingerprinted files: cached HTML can still reference the previous deployment.
   await writeFile(resolve(output, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
   console.log(JSON.stringify({ pages: pages.length, bundles: manifest.bundles }, null, 2));
   return manifest;
