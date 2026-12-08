@@ -18,6 +18,8 @@ These are simulated initial mobile loads on slow 4G, not measured timings for th
 
 The [published speed update retest](https://pagespeed.web.dev/analysis/https-lukefaulkner180-github-io-aj-autos/2cgcdqcbjumoq1t0v5w0i6?form_factor=mobile), captured at 14:25 GMT, scored **100/100** for mobile performance: FCP **0.9 s**, LCP **1.2 s**, speed index **1.1 s**, blocking time **0 ms**, layout shift **0**. This run predates the small static review carousel addition. Test runs vary; these are not guaranteed visitor timings.
 
+The [final homepage retest including the review carousel](https://pagespeed.web.dev/analysis/https-lukefaulkner180-github-io-aj-autos-index-html/4ykwvppfvuxyvhndie5icp?form_factor=mobile), captured at **14:34 GMT**, also scored **100/100**: FCP **0.9 s**, LCP **1.2 s**, speed index **1.2 s**, blocking time **0 ms**, layout shift **0**. The live showroom search returned the matching car, its detail image loaded with high priority, the contact map loaded only after its button was pressed, the review arrows advanced the cards and the pause control changed state. The owner dashboard opened with the six-car inventory and no captured browser console errors.
+
 ## Changes
 
 | Resource | Before | After |

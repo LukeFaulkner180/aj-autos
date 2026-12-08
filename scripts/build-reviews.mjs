@@ -18,6 +18,11 @@ for (const page of ['index.html', 'reviews.html']) {
   const path = resolve(root, page), html = await readFile(path, 'utf8');
   const pattern = /<section class="(?:reviews-section section-space|google-reviews-section section-space)" id="google-reviews"[\s\S]*?<\/section>/;
   if (!pattern.test(html)) throw new Error(`Reviews section not found in ${page}`);
-  await writeFile(path, html.replace(pattern, section));
+  let prepared = html.replace(pattern, section);
+  if (page === 'reviews.html') {
+    prepared = prepared.replace('href="reviews.html">More about our reviews</a>', 'href="contact.html">Questions about your visit?</a>');
+    prepared = prepared.replace(/(<a class="button" href=")[^"]+(" target="_blank" rel="noopener noreferrer">Find us & leave a review<\/a>)/, `$1${href}$2`);
+  }
+  await writeFile(path, prepared);
 }
 console.log(`Prepared ${data.reviews.length} selected Google review excerpts (${data.checkedAt}).`);
