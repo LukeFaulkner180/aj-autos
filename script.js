@@ -231,7 +231,7 @@
     if (!car || !galleryDialog) return;
     const count = Math.max(1, car.photos.length);
     galleryPhoto = Math.max(0, Math.min(galleryPhoto, count - 1));
-    galleryDialog.querySelector('.lightbox-photo').innerHTML = render.photo(car, galleryPhoto);
+    galleryDialog.querySelector('.lightbox-photo').innerHTML = render.photo(car, galleryPhoto, { eager: true });
     galleryDialog.querySelector('[data-lightbox-count]').textContent = `${galleryPhoto + 1} / ${count}`;
     galleryDialog.querySelector('[data-lightbox-previous]').disabled = galleryPhoto === 0;
     galleryDialog.querySelector('[data-lightbox-next]').disabled = galleryPhoto === count - 1;

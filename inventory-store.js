@@ -54,6 +54,9 @@
     const seeds = seed.map((car, index) => normaliseCar({ ...car, stockRef: car.stockRef || `AJ-${String(index + 1).padStart(4, '0')}`, featured: index < 3, demo: true }, { seed: true }));
     const listeners = new Set();
     let problem = '';
+    let cachedRaw;
+    let cachedState;
+    const cloneCar = car => ({ ...car, features: [...car.features], photos: [...car.photos] });
     function read() {
       problem = '';
       if (!storage) {
@@ -62,20 +65,25 @@
       }
       try {
         const raw = storage.getItem(KEY);
-        if (raw === null) return { revision: 0, cars: seeds };
+        if (cachedState && raw === cachedRaw) return cachedState;
+        if (raw === null) { cachedRaw = null; cachedState = { revision: 0, cars: seeds }; return cachedState; }
+        if (raw.length > MAX_BYTES) throw new Error();
         const value = JSON.parse(raw);
         if (value.version !== 3 || !Array.isArray(value.cars) || !Number.isSafeInteger(value.revision) || value.revision < 0) throw new Error();
         const cars = value.cars.map(car => normaliseCar(car));
         if (new Set(cars.map(car => car.id)).size !== cars.length) throw new Error();
-        return { revision: value.revision, cars };
+        cachedRaw = raw;
+        cachedState = { revision: value.revision, cars };
+        return cachedState;
       } catch {
+        cachedRaw = undefined; cachedState = undefined;
         problem = 'Saved inventory could not be read. The sample stock is shown; export any working backup before resetting this browser’s data.';
         return { revision: 0, cars: seeds };
       }
     }
     function snapshot() {
       const state = read();
-      return { ...state, cars: JSON.parse(JSON.stringify(state.cars)), problem };
+      return { ...state, cars: state.cars.map(cloneCar), problem };
     }
     function commit(cars, expectedRevision) {
       const previous = read();
@@ -88,6 +96,7 @@
       if (json.length > MAX_BYTES) throw new Error('The local photo store is full. Remove some photos or export a backup before adding more.');
       try { storage.setItem(KEY, json); }
       catch { throw new Error('The browser could not save this change. Nothing was changed. Free some browser storage or reduce the photos.'); }
+      cachedRaw = json; cachedState = { revision: next.revision, cars };
       listeners.forEach(fn => fn());
       return snapshot();
     }
@@ -119,8 +128,8 @@
     }
     return {
       snapshot,
-      list: (publicOnly = false) => snapshot().cars.filter(car => !publicOnly || PUBLIC_STATUSES.includes(car.status)),
-      get: id => snapshot().cars.find(car => car.id === id) || null,
+      list: (publicOnly = false) => read().cars.filter(car => !publicOnly || PUBLIC_STATUSES.includes(car.status)).map(cloneCar),
+      get: id => { const car = read().cars.find(car => car.id === id); return car ? cloneCar(car) : null; },
       upsert,
       changeStatus(id, status, expectedRevision) {
         const car = this.get(id);

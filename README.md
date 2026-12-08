@@ -1,6 +1,6 @@
 # AJ Autos — website and owner dashboard
 
-A local HTML, CSS and JavaScript client presentation. No package installation or build step is needed to view it. This project has not been deployed as a public website.
+A static HTML, CSS and JavaScript client presentation. No package installation or build step is needed to view the committed files. The client preview is published at https://lukefaulkner180.github.io/aj-autos/ using GitHub Pages; it remains excluded from search indexing until the business details and production setup are approved.
 
 Repository: https://github.com/LukeFaulkner180/aj-autos
 
@@ -31,7 +31,9 @@ Open http://127.0.0.1:5173/. Stop with Ctrl+C. To use another port in PowerShell
 | Owner dashboard | `admin.html` |
 | Previous vehicle URLs retained | `car-*.html` |
 
-Search supports words in any order, make, maximum price, body style, minimum year, fuel, transmission and saved cars. Filters work together and update the URL. Mobile filters can be expanded and collapsed. Vehicle photos have a keyboard-accessible larger view. Original generated PNGs are retained as source assets; the website uses JPEG versions, reducing the three main image downloads from approximately 6.5 MB to 0.67 MB.
+Search supports words in any order, make, maximum price, body style, minimum year, fuel, transmission and saved cars. Filters work together and update the URL. Mobile filters can be expanded and collapsed. Vehicle photos have a keyboard-accessible larger view. Original generated PNGs are retained as source assets. Responsive JPEG hero images, a smaller workshop image and six separate example-car images reduce downloads; a single car no longer needs the full six-car image sheet.
+
+Public pages reuse one stylesheet and one JavaScript bundle. Internal links prepare their destination on deliberate hover or keyboard focus where the browser supports prefetching; normal browser navigation remains intact. Data Saver and slow mobile connections disable those hints. See `PERFORMANCE.md` for measurements and limits.
 
 ## AJ Autos Stockroom
 
@@ -70,7 +72,7 @@ Contact and service forms validate the visitor's details, prepare a message and 
 
 Calls/texts use **07496 297013**. Email drafts use **archiepaulfryatt@gmail.com**, published on the existing business website https://www.ajautosuk.com/ (checked 3 December 2026). Confirm that destination with the client before launch.
 
-Google Maps and review links search for **AJ Autos, Ringshall, IP14 2JB**. Confirm the precise Google Business Profile and map pin before launch. No review text, rating or customer names have been invented. External maps, reviews and Facebook need internet access.
+Google Maps and review links search for **AJ Autos, Ringshall, IP14 2JB**. Embedded maps load only after **Show interactive map** is selected; the address and direct directions link remain available immediately. Confirm the precise Google Business Profile and map pin before launch. No review text, rating or customer names have been invented. External maps, reviews and Facebook need internet access.
 
 ## Favicon and SEO
 
@@ -93,9 +95,12 @@ Production generation adds canonical URLs, absolute social image URLs, AutoDeale
 
 ```sh
 npm run seo
+npm run build
 npm run check
 ```
 
-Checks cover JavaScript syntax, combined filters, sorting, owner CRUD, partial drafts, duplication, stock-reference uniqueness, atomic bulk edits, status visibility, persistence, safe rendering, failed saves, concurrent edits, public controller startup and SEO generation. Chat checks cover availability, two-way messages, unread/read state, persistence, close/reopen, new questions, safe rendering and failed saves. DOM-fixture checks do not replace a visual browser review.
+After changing source CSS or JavaScript, run `npm run build` and commit the updated HTML and `assets/build/` files along with the source. The dependency-free build combines styles and scripts in their required order, compresses CSS and fingerprints filenames for cache updates. Generated files are committed so VS Code Live Server and GitHub Pages can serve them immediately. `npm run dev` builds before starting the local server. No package installation is required.
+
+Checks cover JavaScript syntax, combined filters, sorting, owner CRUD, partial drafts, duplication, stock-reference uniqueness, atomic bulk edits, status visibility, persistence, safe rendering, failed saves, concurrent edits, public controller startup and SEO generation. Chat checks cover availability, two-way messages, unread/read state, persistence, close/reopen, new questions, safe rendering and failed saves. Performance checks cover inventory cache isolation, safe project-relative navigation hints, repeatable asset generation, bundle size budgets, image paths and deferred maps. DOM-fixture checks do not replace a visual browser review.
 
 The six cars, prices, specifications and generated vehicle/garage images are illustrative. Confirm actual stock, official branding, hours, address, contact destinations, labour-rate VAT treatment and offer terms with the client before a public launch.
