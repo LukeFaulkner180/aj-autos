@@ -16,7 +16,7 @@
   try { visitorId = store.visitorId(); } catch (error) { feedback.textContent = error.message; }
   const params = new URLSearchParams(location.search);
   const vehicleId = document.body.dataset.vehicleId || params.get('id') || params.get('vehicle');
-  const car = window.AJStock?.list(true).find(item => item.id === vehicleId);
+  const car = vehicleId && window.AJStock?.list(true).find(item => item.id === vehicleId);
   const context = car ? `${car.make} ${car.model} (${car.stockRef || car.id})` : '';
   if (car) find('[data-chat-question]').dataset.chatQuestion = `Is the ${car.make} ${car.model} still available?`;
   function render() {

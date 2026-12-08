@@ -111,11 +111,6 @@ h3 { letter-spacing: -.025em; }
 .value-grid article { border-top: 3px solid #e1ecfa; padding-top: 30px; }
 .value-icon { stroke-width: 1.5; margin-bottom: 24px; }
 .value-grid h3 { font-size: 1.18rem; font-weight: 750; }
-.reviews-section { background: #f1f6fd; }
-.review-panel { gap: 90px; }
-.google-card { border-radius: 14px; border-color: #dce7f5; padding: 40px; box-shadow: 0 10px 30px #2b538509; }
-.google-card h3 { font-weight: 750; letter-spacing: -.04em; font-size: 1.5rem; }
-.google-live-note { color: #667e9b; }
 .google-word { letter-spacing: -.075em; font-size: 1.85rem; }
 .location-grid { gap: 85px; }
 .map-frame { border-radius: 13px; border: 1px solid #cbdcf1; box-shadow: 0 10px 30px #294e7710; }
@@ -147,7 +142,6 @@ h3 { letter-spacing: -.025em; }
 .story-mark { border-radius: 13px; background: linear-gradient(135deg, #1b406e, #11233d); }
 .story-mark > span, .story-mark > strong { font-family: Impact, "Arial Narrow", sans-serif; }
 .story-mark > p { color: #b8cce7; }
-.google-symbol { border: 1px solid #dce8f8; }
 
 /* Showroom controls: useful on a phone before the cards begin. */
 .stock-section { padding-top: 38px; }
@@ -249,7 +243,6 @@ input:focus, select:focus, textarea:focus { outline: 3px solid #488fe625; border
   .hero-search > div:first-child { display: none; }
   .section-space { padding-block: 80px; }
   .page-heading h1 { font-size: 4rem; }
-  .google-card { padding: 32px; }
   .service-card { padding: 30px; }
 }
 @media(max-width:850px) {
@@ -258,7 +251,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid #488fe625; border
   .preview-label { display: inline-flex; }
   .topbar-inner > span:first-child { font-size: .7rem; }
   .topbar-inner > a { display: none; }
-  .section-heading h2, .review-copy h2, .location-copy h2 { font-size: 2.75rem; }
+  .section-heading h2, .location-copy h2 { font-size: 2.75rem; }
   .workshop-content { padding: 43px 30px; }
   .workshop-content h2 { font-size: 2.7rem; }
   .workshop-offers { grid-template-columns: 1fr 1.3fr; }
@@ -303,7 +296,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid #488fe625; border
   .hero-search label { font-size: .8rem; }
   .hero-search select { font-size: .9rem; }
   .featured-section { padding-top: 62px; }
-  h2, .section-heading h2, .review-copy h2, .location-copy h2, .story-grid h2, .faq-grid h2 { font-size: clamp(2.15rem, 7.2vw, 2.7rem); }
+  h2, .section-heading h2, .location-copy h2, .story-grid h2, .faq-grid h2 { font-size: clamp(2.15rem, 7.2vw, 2.7rem); }
   .section-heading { margin-bottom: 28px; }
   .section-heading > p, .section-heading > div:last-child:not(:first-child) { margin-top: 21px; }
   .showroom-shortcuts { gap: 8px; margin-bottom: 24px; }
@@ -324,9 +317,6 @@ input:focus, select:focus, textarea:focus { outline: 3px solid #488fe625; border
   .workshop-offers > div:first-child strong { font-size: 2.8rem; }
   .workshop-offers strong { font-size: 1.15rem; }
   .value-grid { gap: 30px; }
-  .google-card { padding: 30px; border-radius: 11px; }
-  .google-card h3 { font-size: 1.45rem; }
-  .google-symbol { width: 100px; height: 100px; font-size: 4.6rem; }
   .page-heading { padding-block: 24px 48px; }
   .page-heading h1 { font-size: clamp(2.1rem, 7.5vw, 3.2rem); letter-spacing: -.05em; line-height: 1.13; }
   .page-intro { font-size: 1rem; margin-top: 22px; }

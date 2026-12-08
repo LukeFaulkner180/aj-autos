@@ -46,6 +46,10 @@ Run `npm run check` after source changes. It regenerates bundles, checks JavaScr
 
 GitHub Pages controls response cache lifetimes. This change does not promise longer server caching or eliminate DNS, network and hosting latency. There is no service worker or intercepted navigation. The preview remains noindex while client details are unconfirmed.
 
-## Home-page reviews and automatic maps update
+## Page switching and home-page reviews
 
-At the client's request, interactive maps now display automatically, retaining native lazy loading below the first screen. The map button and placeholder are removed. Five selected review excerpts appear on the home page; the former reviews URL redirects to that section. The carousel advances every 4.2 seconds without playback buttons, respects reduced motion and waits during keyboard focus or active touch gestures. Earlier audit reports above describe their tested versions; the previous request-to-load map behaviour has been superseded.
+Interactive maps initialise automatically as visitors approach the map section. This keeps Google Maps requests off the first screen on the home, about and contact pages. The workshop image also loads lazily from an image element.
+
+Once the current page loads, the browser may fetch the main menu's HTML in the background using the Speculation Rules API or its prefetch hints. This also helps visitors who navigate by touch. Only same-site public links are eligible. On slow connections, prefetching is limited to user intent or skipped altogether.
+
+All five review cards appear on the home page. The separate reviews document and its menu and footer entries are removed. The carousel advances every 4.2 seconds, respects reduced motion and waits during keyboard focus or active touch gestures. The reports above describe earlier published versions.

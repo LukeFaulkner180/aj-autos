@@ -9,7 +9,6 @@ export const pages = {
   'used-cars.html': ['Used Cars in Ringshall, Suffolk | AJ Autos', 'Explore the AJ Autos showroom. Search by make, price, fuel and transmission, save your favourites and arrange a viewing in Ringshall.', 'Used cars'],
   'services.html': ['Car Servicing & Repairs in Ringshall | AJ Autos', 'Vehicle servicing, brakes, suspension, batteries and mechanical repairs in Ringshall. £55 hourly labour rate and a free wash with every car booked in.', 'Servicing and repairs'],
   'about.html': ['About AJ Autos | Car Sales & Care in Ringshall', 'Find out about AJ Autos in Ringshall, near Needham Market. Used car sales, servicing and mechanical repairs with honest advice and quality workmanship.', 'About AJ Autos'],
-  'reviews.html': ['AJ Autos Reviews | Moved to the Home Page', 'Customer reviews are now part of the AJ Autos home page. Continue to read feedback from our customers on Google.', 'Customer reviews'],
   'contact.html': ['Contact & Find AJ Autos | Ringshall, IP14 2JB', 'Contact AJ Autos on 07496 297013 or make an enquiry. Find us at Chequers Garage, Lower Farm Road, Ringshall, near Needham Market, IP14 2JB.', 'Contact AJ Autos'],
   'privacy.html': ['Privacy Information | AJ Autos', 'How the AJ Autos demonstration website handles enquiries, saved cars, owner inventory and external services.', 'Privacy information'],
   'admin.html': ['AJ Autos Stockroom | Owner Dashboard', 'Manage the AJ Autos forecourt: vehicle listings, asking prices, descriptions, photos, listing status and customer chat preview.', 'Owner stockroom'],

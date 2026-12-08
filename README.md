@@ -20,11 +20,10 @@ Open http://127.0.0.1:5173/. Stop with Ctrl+C. To use another port in PowerShell
 
 | Page | File |
 | --- | --- |
-| Home, featured stock and workshop introduction | `index.html` |
+| Home, featured stock, workshop and Google reviews | `index.html` |
 | Searchable showroom and saved cars | `used-cars.html` |
 | Eight servicing and repair categories | `services.html` |
 | Business introduction | `about.html` |
-| Scrolling Google reviews on the home page | `index.html#google-reviews` |
 | Contact form, location and directions | `contact.html` |
 | Privacy information | `privacy.html` |
 | Individual vehicle information | `vehicle.html?id=...` |
@@ -33,7 +32,7 @@ Open http://127.0.0.1:5173/. Stop with Ctrl+C. To use another port in PowerShell
 
 Search supports words in any order, make, maximum price, body style, minimum year, fuel, transmission and saved cars. Filters work together and update the URL. Mobile filters can be expanded and collapsed. Vehicle photos have a keyboard-accessible larger view. Original generated PNGs are retained as source assets. Responsive JPEG hero images, a smaller workshop image and six separate example-car images reduce downloads; a single car no longer needs the full six-car image sheet.
 
-Public pages reuse one stylesheet and one JavaScript bundle. Internal links prepare their destination on deliberate hover or keyboard focus where the browser supports prefetching; normal browser navigation remains intact. Data Saver and slow mobile connections disable those hints. See `PERFORMANCE.md` for measurements and limits.
+Public pages reuse one stylesheet and one JavaScript bundle. Once the current page has loaded, supported browsers prepare the main menu destinations in the background. Hover, focus or touch prepares other internal links. Data Saver and slow connections limit prefetching. See `PERFORMANCE.md` for the loading checks.
 
 ## AJ Autos Stockroom
 
@@ -72,9 +71,9 @@ Contact and service forms validate the visitor's details, prepare a message and 
 
 Calls/texts use **07496 297013**. Email drafts use **archiepaulfryatt@gmail.com**, published on the existing business website https://www.ajautosuk.com/ (checked 3 December 2026). Confirm that destination with the client before launch.
 
-Interactive maps display automatically with no extra click. Native lazy loading keeps offscreen maps from competing with the first screen; the address and direct directions links remain available. Confirm the map pin before launch. External maps, reviews and Facebook need internet access.
+Interactive maps load automatically as visitors approach them. The address and directions links appear with the rest of the page. Confirm the map pin before launch. External maps, reviews and Facebook need internet access.
 
-The home page shows five short, genuine Google review excerpts in a scrolling card section. Reviews links jump to that section; the previous `reviews.html` address redirects there for old bookmarks. The dealership's Google listing was checked on **8 December 2026**: **4.7/5 from 41 reviews**, matching its phone number and Chequers Garage address. The separate repairs listing had no reviews at that time. `reviews.json` stores the checked rating, date, source link, author names, stars and short excerpts. Each card and the overall rating link open the dealership's Google reviews page. This is a dated selection, not a live review feed. No review text, rating or customer names have been invented.
+The home page shows five genuine Google review excerpts in a scrolling section. Each card opens the dealership's listing on Google. The dealership's listing showed **4.7/5 from 41 reviews** on **8 December 2026**, matching its phone number and Chequers Garage address. The separate repairs listing had no reviews at that time. `reviews.json` stores the dated rating, source link, author names, stars and excerpts.
 
 The carousel advances automatically every 4.2 seconds while visible and has no start/stop controls. Touch scrolling, keyboard links and arrows remain available. Automatic movement waits during keyboard focus, an active touch gesture and hidden pages, then resumes automatically. Reduced-motion preferences disable automatic movement by default. There is no external widget, photo request, API key or review subscription. Update the snapshot from the genuine listing in `reviews.json`, then run `npm run build` to regenerate the home section. Chloe Smith was checked directly on the Google listing; Oliver Heath was checked against a Google review screenshot published by AJ Autos on its existing website, recorded in `verifiedFrom`. `scripts/build-reviews.mjs` escapes review data into static HTML before asset bundling.
 
@@ -105,6 +104,6 @@ npm run check
 
 After changing source CSS or JavaScript, run `npm run build` and commit the updated HTML and `assets/build/` files along with the source. The dependency-free build combines styles and scripts in their required order, compresses CSS and fingerprints filenames for cache updates. Generated files are committed so VS Code Live Server and GitHub Pages can serve them immediately. `npm run dev` builds before starting the local server. No package installation is required.
 
-Checks cover JavaScript syntax, combined filters, sorting, owner CRUD, partial drafts, duplication, stock-reference uniqueness, atomic bulk edits, status visibility, persistence, safe rendering, failed saves, concurrent edits, public controller startup and SEO generation. Chat checks cover availability, two-way messages, unread/read state, persistence, close/reopen, new questions, safe rendering and failed saves. Performance checks cover inventory cache isolation, safe project-relative navigation hints, repeatable asset generation, bundle size budgets, image paths, automatic maps and the retired reviews-page redirect. DOM-fixture checks do not replace a visual browser review.
+Checks cover JavaScript syntax, combined filters, sorting, owner CRUD, partial drafts, duplication, stock-reference uniqueness, atomic bulk edits, status visibility, persistence, safe rendering, failed saves, concurrent edits, public controller startup and SEO generation. Chat checks cover availability, two-way messages, unread/read state, persistence, close/reopen, new questions, safe rendering and failed saves. Performance checks cover inventory cache isolation, project-relative prefetching, repeatable builds, bundle size, image paths, automatic maps and home-page-only reviews.
 
 The six cars, prices, specifications and generated vehicle/garage images are illustrative. Confirm actual stock, official branding, hours, address, contact destinations, labour-rate VAT treatment and offer terms with the client before a public launch.

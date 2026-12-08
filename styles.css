@@ -703,7 +703,15 @@ button,a,input,select,textarea  {
 .workshop-photo  {
   position: relative;
   min-height: 560px;
-  background: url('assets/workshop-1000.jpg') center/cover;
+  background: #202d3b;
+}
+
+.workshop-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   filter: grayscale(1);
 }
 
@@ -1480,30 +1488,9 @@ button,a,input,select,textarea  {
 }
 
 /* Google reviews, map and calls to action. */
-.reviews-section  {
-  background: #f1f5fb;
-}
 
-.review-panel  {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 90px;
-  align-items: center;
-}
 
-.review-copy>p:not(.eyebrow)  {
-  max-width: 520px;
-  color: var(--muted);
-  margin: 24px 0 27px;
-}
 
-.google-card  {
-  border: 1px solid #dce5f0;
-  border-radius: 5px;
-  background: white;
-  padding: 36px 39px;
-  box-shadow: 0 10px 30px #17385b07;
-}
 
 .google-word  {
   display: block;
@@ -1535,75 +1522,15 @@ button,a,input,select,textarea  {
   color: #228339;
 }
 
-.google-card h3  {
-  font-size: 1.45rem;
-  line-height: 1.4;
-  letter-spacing: -.03em;
-}
 
-.google-card p  {
-  color: var(--muted);
-  margin: 17px 0 21px;
-}
 
-.google-live-note  {
-  display: block;
-  padding-top: 21px;
-  margin-top: 25px;
-  border-top: 1px solid var(--line);
-  color: #7b8797;
-  font-size: .75rem;
-}
 
-.review-invite  {
-  display: grid;
-  grid-template-columns: .75fr 1.4fr;
-  gap: 90px;
-  align-items: center;
-  max-width: 1020px;
-}
 
-.google-symbol  {
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: white;
-  width: 230px;
-  height: 230px;
-  font-size: 10rem;
-  line-height: 1;
-  font-weight: 700;
-  color: #4285f4;
-  box-shadow: 0 10px 35px #19477d10;
-}
 
-.review-invite p:not(.eyebrow)  {
-  margin: 24px 0;
-  color: var(--muted);
-}
 
-.review-help  {
-  display: flex;
-  gap: 35px;
-  align-items: center;
-  justify-content: space-between;
-}
 
-.review-help h2  {
-  font-family: var(--body);
-  font-size: 1.6rem;
-  font-weight: 800;
-  letter-spacing: -.04em;
-}
 
-.review-help p  {
-  color: var(--muted);
-  margin-top: 15px;
-}
 
-.review-help .button  {
-  white-space: nowrap;
-}
 
 .location-grid  {
   display: grid;
@@ -2404,7 +2331,7 @@ select  {
   .workshop-content  {
     padding: 53px 45px;
   }
-  .review-panel,.location-grid,.story-grid,.contact-layout  {
+  .location-grid, .story-grid, .contact-layout {
     gap: 60px;
   }
   .footer-grid  {
@@ -2503,7 +2430,7 @@ select  {
   .offer-strip .container>div:nth-child(2) strong  {
     font-size: .95rem;
   }
-  .review-panel,.location-grid  {
+  .location-grid {
     gap: 45px;
   }
   .contact-layout  {
@@ -2628,16 +2555,6 @@ select  {
   .value-grid,.process-grid  {
     gap: 25px;
   }
-  .review-panel  {
-    gap: 35px;
-    grid-template-columns: 1.1fr 1fr;
-  }
-  .google-card  {
-    padding: 28px;
-  }
-  .google-card h3  {
-    font-size: 1.25rem;
-  }
   .location-grid  {
     gap: 35px;
     grid-template-columns: 1fr 1.1fr;
@@ -2713,14 +2630,6 @@ select  {
   }
   .story-mark>strong  {
     font-size: 2.6rem;
-  }
-  .review-invite  {
-    gap: 45px;
-  }
-  .google-symbol  {
-    width: 180px;
-    height: 180px;
-    font-size: 8rem;
   }
   .vehicle-layout  {
     grid-template-columns: 1.3fr 1fr;
@@ -2939,18 +2848,9 @@ select  {
     height: 32px;
     margin-bottom: 18px;
   }
-  .review-panel,.location-grid  {
+  .location-grid {
     grid-template-columns: 1fr;
     gap: 30px;
-  }
-  .review-copy h2  {
-    font-size: 2.9rem;
-  }
-  .google-card  {
-    padding: 29px;
-  }
-  .google-card h3  {
-    font-size: 1.4rem;
   }
   .location-copy h2  {
     font-size: 3rem;
@@ -3076,23 +2976,6 @@ select  {
   }
   .story-grid .button  {
     width: 100%;
-  }
-  .review-invite  {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-  .google-symbol  {
-    width: 120px;
-    height: 120px;
-    font-size: 5rem;
-  }
-  .review-invite h2  {
-    font-size: 2.9rem;
-  }
-  .review-help  {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 25px;
   }
   .contact-layout  {
     grid-template-columns: 1fr;
