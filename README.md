@@ -24,7 +24,7 @@ Open http://127.0.0.1:5173/. Stop with Ctrl+C. To use another port in PowerShell
 | Searchable showroom and saved cars | `used-cars.html` |
 | Eight servicing and repair categories | `services.html` |
 | Business introduction | `about.html` |
-| Google review links | `reviews.html` |
+| Scrolling Google reviews on the home page | `index.html#google-reviews` |
 | Contact form, location and directions | `contact.html` |
 | Privacy information | `privacy.html` |
 | Individual vehicle information | `vehicle.html?id=...` |
@@ -72,11 +72,11 @@ Contact and service forms validate the visitor's details, prepare a message and 
 
 Calls/texts use **07496 297013**. Email drafts use **archiepaulfryatt@gmail.com**, published on the existing business website https://www.ajautosuk.com/ (checked 3 December 2026). Confirm that destination with the client before launch.
 
-Embedded maps load only after **Show interactive map** is selected; the address and direct directions link remain available immediately. Confirm the map pin before launch. External maps, reviews and Facebook need internet access.
+Interactive maps display automatically with no extra click. Native lazy loading keeps offscreen maps from competing with the first screen; the address and direct directions links remain available. Confirm the map pin before launch. External maps, reviews and Facebook need internet access.
 
-The home and reviews pages show three short, genuine review excerpts in a scrolling card section. The dealership's Google listing was checked on **8 December 2026**: **4.7/5 from 41 reviews**, matching its phone number and Chequers Garage address. The separate repairs listing had no reviews at that time. `reviews.json` stores the checked rating, date, source link, author names, stars and short excerpts. Each card and the overall rating link open the dealership's Google reviews page. This is a dated selection, not a live review feed. No review text, rating or customer names have been invented.
+The home page shows five short, genuine Google review excerpts in a scrolling card section. Reviews links jump to that section; the previous `reviews.html` address redirects there for old bookmarks. The dealership's Google listing was checked on **8 December 2026**: **4.7/5 from 41 reviews**, matching its phone number and Chequers Garage address. The separate repairs listing had no reviews at that time. `reviews.json` stores the checked rating, date, source link, author names, stars and short excerpts. Each card and the overall rating link open the dealership's Google reviews page. This is a dated selection, not a live review feed. No review text, rating or customer names have been invented.
 
-The carousel supports native touch scrolling, keyboard links, arrows and pause/play. Automatic scrolling pauses on hover, focus, touch interaction and hidden pages; it runs only while the section is visible. Reduced-motion preferences disable automatic movement by default. There is no external widget, photo request, API key or review subscription. Update the snapshot from the genuine listing in `reviews.json`, then run `npm run build` to regenerate both sections. `scripts/build-reviews.mjs` escapes review data into static HTML before asset bundling.
+The carousel advances automatically every 4.2 seconds while visible and has no start/stop controls. Touch scrolling, keyboard links and arrows remain available. Automatic movement waits during keyboard focus, an active touch gesture and hidden pages, then resumes automatically. Reduced-motion preferences disable automatic movement by default. There is no external widget, photo request, API key or review subscription. Update the snapshot from the genuine listing in `reviews.json`, then run `npm run build` to regenerate the home section. Chloe Smith was checked directly on the Google listing; Oliver Heath was checked against a Google review screenshot published by AJ Autos on its existing website, recorded in `verifiedFrom`. `scripts/build-reviews.mjs` escapes review data into static HTML before asset bundling.
 
 ## Favicon and SEO
 
@@ -91,7 +91,7 @@ After approval:
 3. Set the confirmed HTTPS `siteOrigin`, `businessConfirmed: true` and `mode: "production"`.
 4. Run `npm run seo` and review the generated files before deploying.
 
-Production generation adds canonical URLs, absolute social image URLs, AutoDealer/AutoRepair, WebSite, WebPage and breadcrumb structured data, plus a sitemap for the six marketing pages. Admin, privacy, generic vehicle and existing example-vehicle URLs remain noindex and outside the sitemap. Real vehicle SEO should be added with the production inventory architecture. No review or offer markup is generated for demonstration cars. `noindex` is an indexing instruction, not authentication.
+Production generation adds canonical URLs, absolute social image URLs, AutoDealer/AutoRepair, WebSite, WebPage and breadcrumb structured data, plus a sitemap for the five marketing pages. Admin, privacy, generic vehicle and existing example-vehicle URLs remain noindex and outside the sitemap. Real vehicle SEO should be added with the production inventory architecture. No review or offer markup is generated for demonstration cars. `noindex` is an indexing instruction, not authentication.
 
 ## Editing and checks
 
@@ -105,6 +105,6 @@ npm run check
 
 After changing source CSS or JavaScript, run `npm run build` and commit the updated HTML and `assets/build/` files along with the source. The dependency-free build combines styles and scripts in their required order, compresses CSS and fingerprints filenames for cache updates. Generated files are committed so VS Code Live Server and GitHub Pages can serve them immediately. `npm run dev` builds before starting the local server. No package installation is required.
 
-Checks cover JavaScript syntax, combined filters, sorting, owner CRUD, partial drafts, duplication, stock-reference uniqueness, atomic bulk edits, status visibility, persistence, safe rendering, failed saves, concurrent edits, public controller startup and SEO generation. Chat checks cover availability, two-way messages, unread/read state, persistence, close/reopen, new questions, safe rendering and failed saves. Performance checks cover inventory cache isolation, safe project-relative navigation hints, repeatable asset generation, bundle size budgets, image paths and deferred maps. DOM-fixture checks do not replace a visual browser review.
+Checks cover JavaScript syntax, combined filters, sorting, owner CRUD, partial drafts, duplication, stock-reference uniqueness, atomic bulk edits, status visibility, persistence, safe rendering, failed saves, concurrent edits, public controller startup and SEO generation. Chat checks cover availability, two-way messages, unread/read state, persistence, close/reopen, new questions, safe rendering and failed saves. Performance checks cover inventory cache isolation, safe project-relative navigation hints, repeatable asset generation, bundle size budgets, image paths, automatic maps and the retired reviews-page redirect. DOM-fixture checks do not replace a visual browser review.
 
 The six cars, prices, specifications and generated vehicle/garage images are illustrative. Confirm actual stock, official branding, hours, address, contact destinations, labour-rate VAT treatment and offer terms with the client before a public launch.

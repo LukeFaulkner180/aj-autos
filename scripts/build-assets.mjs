@@ -59,7 +59,7 @@ export async function buildAssets(root = fileURLToPath(new URL('../', import.met
     await writeFile(resolve(output, cssName), css); await writeFile(resolve(output, jsName), js);
     manifest.bundles[name] = { css: `assets/build/${cssName}`, js: `assets/build/${jsName}`, cssBytes: Buffer.byteLength(css), jsBytes: Buffer.byteLength(js), cssGzipBytes: gzipSync(css).length, jsGzipBytes: gzipSync(js).length, styles: styleFiles, scripts: scriptFiles };
   }
-  const pages = (await readdir(root)).filter(path => path.endsWith('.html'));
+  const pages = (await readdir(root)).filter(path => path.endsWith('.html') && path !== 'reviews.html');
   for (const page of pages) {
     const path = resolve(root, page), html = await readFile(path, 'utf8');
     await writeFile(path, rewriteHead(html, manifest.bundles[page === 'admin.html' ? 'owner' : 'site']));

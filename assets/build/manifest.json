@@ -2,12 +2,12 @@
   "version": 1,
   "bundles": {
     "site": {
-      "css": "assets/build/site.038146d30e7a.css",
-      "js": "assets/build/site.2daf59f8880d.js",
-      "cssBytes": 86337,
-      "jsBytes": 68217,
-      "cssGzipBytes": 18111,
-      "jsGzipBytes": 18691,
+      "css": "assets/build/site.e6ed8bc99a5b.css",
+      "js": "assets/build/site.c51c2f1cfb47.js",
+      "cssBytes": 85605,
+      "jsBytes": 67308,
+      "cssGzipBytes": 17935,
+      "jsGzipBytes": 18467,
       "styles": [
         "styles.css",
         "site-polish.css",
@@ -26,12 +26,12 @@
       ]
     },
     "owner": {
-      "css": "assets/build/owner.920e9129107f.css",
-      "js": "assets/build/owner.4eaaf2c29eda.js",
-      "cssBytes": 123316,
-      "jsBytes": 67968,
-      "cssGzipBytes": 25013,
-      "jsGzipBytes": 17872,
+      "css": "assets/build/owner.353751a85d37.css",
+      "js": "assets/build/owner.60e5d529036d.js",
+      "cssBytes": 122584,
+      "jsBytes": 67516,
+      "cssGzipBytes": 24832,
+      "jsGzipBytes": 17733,
       "styles": [
         "styles.css",
         "site-polish.css",

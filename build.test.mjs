@@ -27,10 +27,26 @@ for (const [name, bundle] of Object.entries(manifest.bundles)) {
 for (const filename of (await readdir(new URL('.', import.meta.url))).filter(name => name.endsWith('.html'))) {
   const html = await readFile(new URL(filename, import.meta.url), 'utf8');
   const head = html.match(/<head>([\s\S]*?)<\/head>/)[1];
+  if (filename === 'reviews.html') {
+    assert.ok(head.includes('http-equiv="refresh" content="0; url=index.html#google-reviews"'));
+    assert.ok(!html.includes('assets/build/'), 'The old review URL should be a lightweight redirect');
+    continue;
+  }
   assert.equal((head.match(/<script\s+src=/g) || []).length, 1, filename + ' should load one shared JS bundle');
   assert.equal((head.match(/<link\s+rel="stylesheet"/g) || []).length, 1, filename + ' should load one stylesheet');
   assert.ok(!html.includes('src="assets/demo-cars.jpg"'));
-  assert.ok(!/<iframe[^>]+\ssrc="https:\/\/maps.google.com/.test(html), 'Maps should wait for the visitor to request them');
+  assert.ok(!html.includes('data-map-src') && !html.includes('data-load-map'));
+  assert.ok(!html.includes('href="reviews.html"'), 'Review links belong to the home-page section');
+  assert.ok(!html.includes('data-review-motion'), 'No review playback controls');
+  for (const frame of html.match(/<iframe\b[^>]+>/g) || []) {
+    assert.ok(frame.includes('src="https://maps.google.com/maps?'));
+    assert.ok(!/\shidden(?:\s|>)/.test(frame), 'Maps must be visible without a button');
+    assert.ok(frame.includes('loading="lazy"'), 'Offscreen maps should not slow the first screen');
+  }
 }
+const reviewData = JSON.parse(await readFile(new URL('./reviews.json', import.meta.url), 'utf8'));
+const home = await readFile(new URL('./index.html', import.meta.url), 'utf8');
+assert.equal((home.match(/class="google-review-card"/g) || []).length, reviewData.reviews.length);
+assert.ok(reviewData.reviews.length >= 5);
 for (let index = 0; index < 6; index += 1) await access(new URL(`./assets/stock/demo-${index}.jpg`, import.meta.url));
-console.log('PASS: deterministic bundles, CSS strings/selectors, scripts, asset budgets, two-file page bootstrap, stock images and deferred maps.');
+console.log('PASS: deterministic bundles, CSS strings/selectors, scripts, asset budgets, stock images, automatic maps, review cards and old-URL redirect.');

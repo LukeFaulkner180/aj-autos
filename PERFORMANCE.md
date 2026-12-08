@@ -45,3 +45,7 @@ The inventory store reuses its validated state while the stored value is unchang
 Run `npm run check` after source changes. It regenerates bundles, checks JavaScript syntax and runs the inventory, rendering, owner, public controller, SEO, chat, navigation and build suites. Generated files are committed for Live Server and GitHub Pages.
 
 GitHub Pages controls response cache lifetimes. This change does not promise longer server caching or eliminate DNS, network and hosting latency. There is no service worker or intercepted navigation. The preview remains noindex while client details are unconfirmed.
+
+## Home-page reviews and automatic maps update
+
+At the client's request, interactive maps now display automatically, retaining native lazy loading below the first screen. The map button and placeholder are removed. Five selected review excerpts appear on the home page; the former reviews URL redirects to that section. The carousel advances every 4.2 seconds without playback buttons, respects reduced motion and waits during keyboard focus or active touch gestures. Earlier audit reports above describe their tested versions; the previous request-to-load map behaviour has been superseded.

@@ -9,12 +9,13 @@ export const pages = {
   'used-cars.html': ['Used Cars in Ringshall, Suffolk | AJ Autos', 'Explore the AJ Autos showroom. Search by make, price, fuel and transmission, save your favourites and arrange a viewing in Ringshall.', 'Used cars'],
   'services.html': ['Car Servicing & Repairs in Ringshall | AJ Autos', 'Vehicle servicing, brakes, suspension, batteries and mechanical repairs in Ringshall. £55 hourly labour rate and a free wash with every car booked in.', 'Servicing and repairs'],
   'about.html': ['About AJ Autos | Car Sales & Care in Ringshall', 'Find out about AJ Autos in Ringshall, near Needham Market. Used car sales, servicing and mechanical repairs with honest advice and quality workmanship.', 'About AJ Autos'],
-  'reviews.html': ['AJ Autos Reviews | Customer Feedback on Google', 'Read customer feedback for AJ Autos on Google, or share your experience after buying a car or visiting the workshop in Ringshall.', 'Customer reviews'],
+  'reviews.html': ['AJ Autos Reviews | Moved to the Home Page', 'Customer reviews are now part of the AJ Autos home page. Continue to read feedback from our customers on Google.', 'Customer reviews'],
   'contact.html': ['Contact & Find AJ Autos | Ringshall, IP14 2JB', 'Contact AJ Autos on 07496 297013 or make an enquiry. Find us at Chequers Garage, Lower Farm Road, Ringshall, near Needham Market, IP14 2JB.', 'Contact AJ Autos'],
   'privacy.html': ['Privacy Information | AJ Autos', 'How the AJ Autos demonstration website handles enquiries, saved cars, owner inventory and external services.', 'Privacy information'],
   'admin.html': ['AJ Autos Stockroom | Owner Dashboard', 'Manage the AJ Autos forecourt: vehicle listings, asking prices, descriptions, photos, listing status and customer chat preview.', 'Owner stockroom'],
   'vehicle.html': ['Vehicle Details | AJ Autos', 'View vehicle information, specifications and photos, and contact AJ Autos to arrange a viewing.', 'Vehicle details']
 };
+const indexablePages = ['index.html', 'used-cars.html', 'services.html', 'about.html', 'contact.html'];
 
 export function validateConfig(config) {
   if (!['preview', 'production'].includes(config.mode)) throw new Error('SEO mode must be preview or production.');
@@ -30,7 +31,7 @@ export function metadata(filename, config, fallbackTitle = 'AJ Autos') {
   const { production, origin } = validateConfig(config);
   const definition = pages[filename] || [fallbackTitle, 'Illustrative vehicle listing for the AJ Autos client demonstration. Contact AJ Autos for confirmed stock.', 'Example vehicle'];
   const [title, description, label] = definition;
-  const indexable = production && Object.keys(pages).slice(0, 6).includes(filename);
+  const indexable = production && indexablePages.includes(filename);
   const canonical = indexable ? `${origin}/${filename === 'index.html' ? '' : filename}` : '';
   const tags = [
     `<title>${escape(title)}</title>`,
@@ -84,7 +85,7 @@ export function robots(config) {
 export function sitemap(config) {
   const { production, origin } = validateConfig(config);
   if (!production) return null;
-  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + Object.keys(pages).slice(0, 6).map(file => `  <url><loc>${origin}/${file === 'index.html' ? '' : file}</loc></url>`).join('\n') + '\n</urlset>\n';
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + indexablePages.map(file => `  <url><loc>${origin}/${file === 'index.html' ? '' : file}</loc></url>`).join('\n') + '\n</urlset>\n';
 }
 
 export async function buildSEO(root = fileURLToPath(new URL('../', import.meta.url))) {

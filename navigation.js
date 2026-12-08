@@ -8,7 +8,7 @@
       const folder = from.pathname.slice(0, from.pathname.lastIndexOf('/') + 1);
       if (!to.pathname.startsWith(folder)) return null;
       const filename = to.pathname.slice(folder.length);
-      if (!/^(?:|index\.html|used-cars\.html|services\.html|about\.html|reviews\.html|contact\.html|privacy\.html|vehicle\.html|car-[a-z0-9-]+\.html)$/.test(filename)) return null;
+      if (!/^(?:|index\.html|used-cars\.html|services\.html|about\.html|contact\.html|privacy\.html|vehicle\.html|car-[a-z0-9-]+\.html)$/.test(filename)) return null;
       if (to.pathname === from.pathname && to.search === from.search) return null;
       to.hash = '';
       return to.href;
@@ -34,12 +34,4 @@
   document.addEventListener('pointerover', event => prepare(event.target.closest?.('a[href]'), 100));
   document.addEventListener('focusin', event => prepare(event.target.closest?.('a[href]'), 0));
   document.addEventListener('pointerout', event => { if (event.target.closest?.('a[href]')) clearTimeout(timer); });
-  document.addEventListener('click', event => {
-    const button = event.target.closest?.('[data-load-map]');
-    if (!button) return;
-    const frame = button.closest('.map-frame'), map = frame?.querySelector('[data-map-src]');
-    if (!map || !map.dataset.mapSrc?.startsWith('https://maps.google.com/maps?')) return;
-    map.src = map.dataset.mapSrc; map.hidden = false;
-    frame.querySelector('.map-placeholder').hidden = true;
-  });
 })(typeof window !== 'undefined' ? window : globalThis);

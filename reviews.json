@@ -6,8 +6,43 @@
   "checkedAt": "2026-12-08",
   "sourceUrl": "https://www.google.com/maps/place/AJ+AUTOS/@52.1233217,0.9926781,17z/data=!4m12!1m2!2m1!1sAJ+Autos+Ringshall+IP14+2JB!3m8!1s0x47d9a54d75bb05ff:0x81636dacce24ca82!8m2!3d52.1233217!4d0.9971842!9m1!1b1!15sChtBSiBBdXRvcyBSaW5nc2hhbGwgSVAxNCAySkJaHSIbYWogYXV0b3MgcmluZ3NoYWxsIGlwMTQgMmpikgEKY2FyX2RlYWxlcpoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQycFNSR05HV25kVGEzaHRXVlprZUZsWVFrdGhNMHAwVWxkYVdHVnNSUkFC4AEA-gEECAAQGg!16s%2Fg%2F11yrz_l1cl?entry=ttu",
   "reviews": [
-    { "author": "Hogan Blackburn", "initials": "HB", "stars": 5, "excerpt": "I had a really great experience", "truncated": true },
-    { "author": "Sharon Scarfe", "initials": "SS", "stars": 5, "excerpt": "we couldn't be more pleased with them.", "truncated": false },
-    { "author": "Will Culham", "initials": "WC", "stars": 5, "excerpt": "No pressure or hassle.", "truncated": false }
+    {
+      "author": "Hogan Blackburn",
+      "initials": "HB",
+      "stars": 5,
+      "excerpt": "I had a really great experience",
+      "truncated": true
+    },
+    {
+      "author": "Sharon Scarfe",
+      "initials": "SS",
+      "stars": 5,
+      "excerpt": "we couldn't be more pleased with them.",
+      "truncated": false
+    },
+    {
+      "author": "Will Culham",
+      "initials": "WC",
+      "stars": 5,
+      "excerpt": "No pressure or hassle.",
+      "truncated": false
+    },
+    {
+      "author": "Chloe Smith",
+      "initials": "CS",
+      "stars": 5,
+      "excerpt": "Very helpful",
+      "truncated": false,
+      "verifiedFrom": "https://www.google.com/maps/place/AJ+AUTOS/@52.1233217,0.9926781,17z/data=!4m12!1m2!2m1!1sAJ+Autos+Ringshall+IP14+2JB!3m8!1s0x47d9a54d75bb05ff:0x81636dacce24ca82!8m2!3d52.1233217!4d0.9971842!9m1!1b1!15sChtBSiBBdXRvcyBSaW5nc2hhbGwgSVAxNCAySkJaHSIbYWogYXV0b3MgcmluZ3NoYWxsIGlwMTQgMmpikgEKY2FyX2RlYWxlcpoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQycFNSR05HV25kVGEzaHRXVlprZUZsWVFrdGhNMHAwVWxkYVdHVnNSUkFC4AEA-gEECAAQGg!16s%2Fg%2F11yrz_l1cl?entry=ttu"
+    },
+    {
+      "author": "Oliver Heath",
+      "initials": "OH",
+      "stars": 5,
+      "excerpt": "helpful, informative and trustworthy",
+      "truncated": false,
+      "verifiedFrom": "https://static.wixstatic.com/media/f10d0a_8acb32cef03248cfaef8088db5035d4b~mv2.png/v1/fill/w_441%2Ch_124%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/f10d0a_8acb32cef03248cfaef8088db5035d4b~mv2.png",
+      "sourceNote": "Google review screenshot published on ajautosuk.com"
+    }
   ]
 }
